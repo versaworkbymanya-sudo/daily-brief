@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F1729">
+<title>Daily Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+:root{--bg:#0F1729;--pan:#182236;--pan2:#22304C;--line:#2E3D5C;
+      --ink:#F2F5FA;--dim:#A8B4CA;--dim2:#7C8BA8;--warm:#FAC775;--warmbg:#2A2010}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;
+     -webkit-font-smoothing:antialiased}
+h1,h2,h3,.dis{font-family:'Baloo 2',Nunito,sans-serif;font-weight:600}
+.app{display:flex;min-height:100vh;max-width:1240px;margin:0 auto}
+
+.side{flex:0 0 196px;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{font-family:'Baloo 2';font-size:22px;line-height:1.1}
+.tag{color:var(--dim2);font-size:11px;margin:2px 0 18px}
+.nv{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;
+    color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;margin-bottom:3px;
+    border:2px solid transparent;cursor:pointer;background:none;width:100%;
+    font-family:inherit;text-align:left}
+.nv i{font-size:18px}
+.nv:hover{background:var(--pan)}
+.nv.on{background:var(--nvbg,#5DCAA5);color:var(--nvfg,#04342C);border-color:var(--nvbd,#1D9E75)}
+.nvn{margin-left:auto;font-size:11px;opacity:.75}
+.hr{height:2px;background:var(--line);margin:12px 0;border-radius:2px}
+
+.main{flex:1;min-width:0;padding:20px 18px 60px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+     flex-wrap:wrap;margin-bottom:18px}
+.hey{font-size:26px;line-height:1.15}
+.sub{color:var(--dim2);font-size:13px;margin-top:2px}
+.meta{text-align:right;font-size:12px;color:var(--dim)}
+.meta b{display:block;font-weight:600}
+.pills{display:flex;gap:7px;margin-top:7px;justify-content:flex-end;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:99px;
+      font-size:11px;font-weight:700;border:2px solid var(--line);background:var(--pan);color:var(--dim)}
+.pill.fire{background:var(--warmbg);border-color:#EF9F27;color:var(--warm)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tile{border-radius:18px;padding:15px 16px 14px;text-decoration:none;display:block;
+      border:4px solid transparent;cursor:pointer;font-family:inherit;text-align:left;width:100%}
+.tile i.hd{font-size:28px}
+.tile .nm{font-family:'Baloo 2';font-size:17px;margin-top:7px}
+.tile .bl{font-size:12px;margin-top:1px;font-weight:600}
+.tile .rw{display:flex;align-items:center;justify-content:space-between;margin-top:12px;
+          font-size:12px;font-weight:700}
+
+.panel{background:var(--pan);border:3px solid var(--line);border-radius:18px;
+       padding:14px 16px;margin-top:14px}
+.ph{display:flex;align-items:center;gap:7px;font-family:'Baloo 2';font-size:16px;margin-bottom:11px}
+.trow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px}
+.tr{display:flex;gap:9px;align-items:baseline;text-decoration:none}
+.trn{flex:0 0 20px;height:20px;border-radius:50%;background:var(--pan2);color:var(--warm);
+     font-size:11px;font-weight:700;display:grid;place-items:center}
+.trt{font-size:13px;color:var(--ink);line-height:1.4;font-weight:600}
+.trs{color:var(--dim2);font-weight:400;font-size:12px}
+
+.deck{position:relative;height:min(70vh,470px);margin-top:6px}
+.bk{position:absolute;border-radius:20px;background:var(--pan);border:3px solid var(--line)}
+.bk.b1{left:2.5%;right:2.5%;top:9px;bottom:-6px}
+.bk.b2{left:5%;right:5%;top:18px;bottom:-12px}
+.card{position:absolute;inset:0;border-radius:20px;overflow:hidden;display:flex;
+      cursor:grab;user-select:none;border-width:4px;border-style:solid}
+.card.go{transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .28s}
+.cmain{flex:1;min-width:0;padding:17px 18px;display:flex;flex-direction:column;position:relative}
+.crow{display:flex;align-items:center;gap:9px;margin-bottom:11px;flex-wrap:wrap}
+.bdg{font-size:12px;font-weight:700;padding:4px 13px;border-radius:99px;border:2px solid}
+.tmm{font-size:12px;font-weight:600}
+.statb{display:inline-flex;align-items:baseline;gap:9px;align-self:flex-start;
+       padding:7px 14px;border-radius:14px;border:3px solid;margin-bottom:10px}
+.statv{font-family:'Baloo 2';font-size:clamp(22px,5vw,30px);line-height:1}
+.statl{font-size:12px;font-weight:600}
+.ttl{font-family:'Baloo 2';font-size:clamp(17px,3.4vw,23px);line-height:1.25;margin-bottom:8px}
+.sm{font-size:14px;line-height:1.6;margin:0;flex:1;overflow-y:auto;font-weight:400}
+.cfoot{display:flex;align-items:center;gap:9px;padding-top:12px;margin-top:9px;
+       border-top:3px solid;flex-wrap:wrap}
+.srcn{font-size:13px;font-weight:700}
+.btn{font-family:inherit;font-size:12px;font-weight:700;padding:7px 14px;border-radius:99px;
+     border:3px solid;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+     text-decoration:none;background:none}
+.cside{flex:0 0 168px;padding:17px 14px;display:flex;flex-direction:column;border-left:4px solid}
+.sideh{font-size:11px;font-weight:700;margin-bottom:9px}
+.och{font-size:12px;font-weight:600;line-height:1.3;padding:5px 10px;border-radius:9px;
+     border:2px solid;margin-bottom:6px}
+.thr{margin-top:auto;font-size:11px;font-weight:700;line-height:1.35;padding:7px 11px;
+     border-radius:11px;border:3px solid}
+.ov{position:absolute;top:16px;opacity:0;font-size:13px;font-weight:700;padding:6px 16px;
+    border-radius:99px;border:3px solid;pointer-events:none}
+.ov.s{right:16px}
+.ov.k{left:16px;background:var(--bg);color:var(--dim);border-color:#3A4763}
+
+.ctrl{display:flex;align-items:center;gap:12px;margin-top:22px}
+.rnd{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+     border:3px solid var(--line);background:var(--pan);color:var(--dim);font-size:19px}
+.rnd:hover{border-color:var(--dim2)}
+.rnd:disabled{opacity:.35;cursor:default}
+.bar{height:7px;border-radius:99px;background:var(--pan2);border:2px solid var(--line);overflow:hidden}
+.fil{height:100%;transition:width .25s}
+.hint{text-align:center;color:var(--dim2);font-size:11px;margin-top:7px;font-weight:600}
+
+.lst{display:flex;flex-direction:column;gap:9px}
+.li{display:flex;gap:12px;align-items:flex-start;background:var(--pan);border:3px solid var(--line);
+    border-radius:15px;padding:12px 14px;text-decoration:none}
+.li:hover{border-color:var(--dim2)}
+.lidot{flex:0 0 12px;height:12px;border-radius:50%;margin-top:4px}
+.lit{font-size:14px;font-weight:600;color:var(--ink);line-height:1.35}
+.lis{font-size:12px;color:var(--dim2);margin-top:3px}
+.rm{margin-left:auto;flex:0 0 auto;background:none;border:none;color:var(--dim2);
+    cursor:pointer;font-size:17px;padding:2px}
+
+.qw{max-width:520px}
+.qcard{background:var(--pan);border:3px solid var(--line);border-radius:18px;padding:18px}
+.qq{font-family:'Baloo 2';font-size:19px;line-height:1.35;margin:8px 0 15px}
+.op{display:block;width:100%;text-align:left;font-family:inherit;font-size:14px;font-weight:600;
+    padding:13px 15px;border-radius:13px;border:3px solid var(--line);background:var(--pan2);
+    color:var(--ink);cursor:pointer;margin-bottom:8px}
+.op:hover:not(:disabled){border-color:var(--dim2)}
+.op.ok{background:#0F3D2E;border-color:#1D9E75;color:#9FE1CB}
+.op.no{background:#3D1616;border-color:#E24B4A;color:#F7C1C1}
+.qfb{font-size:13px;line-height:1.5;margin-top:12px;padding:11px 13px;border-radius:12px;
+     border:3px solid var(--line);background:var(--pan2);color:var(--dim)}
+.big{text-align:center;padding:36px 20px}
+.big i{font-size:52px}
+.big h2{font-size:24px;margin:10px 0 5px}
+.big p{color:var(--dim2);font-size:14px;margin:0 auto;max-width:36ch;line-height:1.55}
+
+.arch{background:var(--warmbg);border:3px solid #EF9F27;color:var(--warm);border-radius:14px;
+      padding:9px 14px;font-size:13px;font-weight:700;margin-bottom:14px;
+      display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.arch a{color:var(--warm);margin-left:auto}
+.hide{display:none!important}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(max-width:860px){
+  .app{flex-direction:column}
+  .side{position:static;height:auto;flex:none;padding:14px 12px 0;
+        display:flex;gap:6px;overflow-x:auto}
+  .logo,.tag,.hr{display:none}
+  .nv{width:auto;flex:0 0 auto;padding:8px 13px;margin:0;font-size:13px}
+  .nvn{display:none}
+  .main{padding:16px 14px 46px}
+  .cside{display:none}
+  .meta{text-align:left}
+  .pills{justify-content:flex-start}
+  .deck{height:min(74vh,520px)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="nav"></nav>
+  <main class="main">
+    <div id="archbar"></div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<script>
+const D = {"cards":[{"sec":"Markets","t":"Coforge wants AI to rewrite its growth story. Can it deliver?","p":"Coforge’s AI push is fuelling growth expectations, but its rich valuation leaves little room for execution missteps.","u":"https://www.livemint.com/market/mark-to-market/coforge-wants-ai-to-rewrite-its-growth-story-can-it-deliver-11796966171951.html","s":"Mint Markets","m":"4m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Markets","t":"Indian rupee, stocks brave rough day for Asia on AI financing worries","p":"The Indian rupee remained resilient on Friday amidst significant selloffs in regional markets stemming from worries about AI financing. Investors saw a slight strength in the rupee, compared to its previous close, reflecting their adjustments to market fluctua","u":"https://economictimes.indiatimes.com/markets/forex/forex-news/indian-rupee-stocks-brave-rough-day-for-asia-on-ai-financing-worries/articleshow/136645192.cms","s":"Economic Times Markets","m":"17m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Markets","t":"India bonds ride Treasury rally before new 10-year sale","p":"Rising US Treasury yields have positively impacted Indian government bonds on Friday morning as investors await the auction. The benchmark bond yield fell by 3 basis points, reflecting increased market optimism. Analysts suggest future demand for Indian debt m","u":"https://economictimes.indiatimes.com/markets/bonds/india-bonds-ride-treasury-rally-before-new-10-year-sale/articleshow/136645142.cms","s":"Economic Times Markets","m":"20m","o":[],"big":0,"th":"","n":"3 bps","nl":"India bonds ride"},{"sec":"Markets","t":"Small-cap stock HPL Electric & Power share price soars 38% in 4 days, rallies 13% today - Can it sustain the rally?","p":"HPL Electric &amp; Power shares rose 13.5% on Friday, extending a four-session rally to 38%. Analysts attributed the gains to a technical breakout but cautioned that an RSI of 81.46 signals overbought conditions and possible consolidation.&nbsp;","u":"https://www.livemint.com/market/stock-market-news/smallcap-stock-hpl-electric-power-share-price-soars-38-in-4-days-rallies-13-today-can-it-sustain-the-rally-11796968996361.html","s":"Mint Markets","m":"21m","o":[],"big":0,"th":"","n":"rs 38","nl":"% in 4"},{"sec":"Markets","t":"IndiGo shares close to 52-week high despite SpiceJet crisis; is airbus expansion behind this rally? Target, stop-loss","p":"IndiGo shares rose about 1% on Friday, nearing their 52-week high as SpiceJet extended scheduled flight cancellations through 17 December. IndiGo may attract some displaced passengers, while a large aircraft backlog points to long-term fleet expansion. Analyst","u":"https://www.livemint.com/market/stock-market-news/indigo-shares-close-to-52-week-high-despite-spicejet-crisis-is-airbus-expansion-behind-this-rally-target-stoploss-11796968442457.html","s":"Mint Markets","m":"25m","o":[],"big":0,"th":"","n":"1%","nl":"eek high despite"},{"sec":"Markets","t":"Shilpa Medicare shares up 4% after arm inks pact with Fujifilm and Itochu","p":"Shilpa Medicare's subsidiary signed an MoU with Fujifilm and Itochu to explore supplying high-purity semiconductor chemicals.","u":"https://www.business-standard.com/markets/news/shilpa-medicare-shares-up-4-after-arm-inks-pact-with-fujifilm-and-itochu-126121100348_1.html","s":"Business Standard Markets","m":"27m","o":[],"big":0,"th":"","n":"4%","nl":"after arm inks"},{"sec":"Markets","t":"Nvidia's big money story: $1 for Jensen Huang, $20 million for Kress","p":"","u":"https://economictimes.indiatimes.com/markets/stocks/nvidias-big-money-story-1-for-jensen-huang-20-million-for-kress/videoshow/136644793.cms","s":"Economic Times Markets","m":"38m","o":[],"big":0,"th":"","n":"$1","nl":"for Jensen Huang,"},{"sec":"Markets","t":"Can Star Health’s underwriting discipline, proprietary distribution back its ₹36,000 crore FY30 premium aspiration?","p":"Sustaining a combined ratio below 100% while delivering the targeted growth will be the real test of Star Health’s FY30 roadmap.","u":"https://www.livemint.com/market/mark-to-market/can-star-health-s-underwriting-discipline-proprietary-distribution-back-its-rs-36-000-crore-fy30-premium-aspiration-11796965661150.html","s":"Mint Markets","m":"41m","o":[],"big":0,"th":"","n":"₹36,000 cr","nl":"FY30 premium aspiration?"},{"sec":"Markets","t":"Gold, silver slide sharply on fears of further US interest rate hikes","p":"In the domestic market, gold futures on the Multi Commodity Exchange (MCX) were trading near ₹1,25,650 per 10 gram, while silver futures were trading near ₹1,50,900 per kg","u":"https://www.business-standard.com/markets/commodities/gold-silver-slide-sharply-on-fears-of-further-us-interest-rate-hikes-126121100331_1.html","s":"Business Standard Markets","m":"44m","o":[],"big":0,"th":"","n":"₹1,25,650","nl":"Gold, silver slide"},{"sec":"Markets","t":"Gold, silver prices today, 11 Dec 2026: MCX Gold rate down to ₹1.25 lakh, silver falls 3.5%: Should you buy the dip?","p":"Gold and silver fell sharply in Indian and international markets as expectations of further Federal Reserve rate increases boosted the US dollar. Analysts expect near-term volatility, while noting that price stability could support consumer demand.","u":"https://www.livemint.com/market/commodities/gold-silver-prices-today-11-dec-2026-mcx-gold-rate-down-to-rs-1-25-lakh-silver-falls-3-5-should-you-buy-the-dip-11796965318857.html","s":"Mint Markets","m":"57m","o":[],"big":0,"th":"","n":"₹1.25 lakh","nl":"silver falls 3.5%:"},{"sec":"Markets","t":"Carborundum Universal shares soar 15% on ₹1,200-cr Infineon deal, high volume: Should you buy Murugappa Group stock?","p":"Carborundum Universal shares rose nearly 15% after it partnered with Infineon Technologies to build a $141 million silicon carbide wafer facility in India. The project targets demand from electric vehicles, renewable energy and data centres.","u":"https://www.livemint.com/market/stock-market-news/carborundum-universal-shares-soar-15-on-rs-1-200-cr-infineon-deal-high-volume-should-you-buy-murugappa-group-stock-11796966949346.html","s":"Mint Markets","m":"58m","o":["Business Standard Markets"],"big":0,"th":"","n":"15%","nl":"on ₹1,200-cr Infineon"},{"sec":"Markets","t":"Pricey Indian stocks vulnerable to higher rates: Spark Capital's Rama Rao","p":"Spark Capital Advisors will continue to look for opportunities to invest capital, said Rama Rao, senior managing director and chief executive officer, Spark Capital","u":"https://www.business-standard.com/markets/interviews/pricey-indian-stocks-vulnerable-to-higher-rates-spark-capital-s-rama-rao-126121100200_1.html","s":"Business Standard Markets","m":"58m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Markets","t":"Auto stocks outperform; Eicher Motors hits new high; TaMo PV, M&M gain 2%","p":"Among auto ancillaries, Banco Products, Craftsman Automation and Sansera Engineering rallied up to 13%, hitting new 52-week highs, in Friday's intraday trade.","u":"https://www.business-standard.com/markets/news/auto-stocks-outperform-eicher-motors-hits-new-tata-motors-pv-m-m-gain-2-126121100281_1.html","s":"Business Standard Markets","m":"1h","o":[],"big":0,"th":"","n":"2%","nl":"Auto stocks outperform;"},{"sec":"Markets","t":"Titan, Kalyan Jewellers, PC Jeweller to Lalithaa: Jewellery stocks dip up to 5% as gold, silver rate crash; buy or wait?","p":"Jewellery stocks in India are under pressure due to the selling pressure in the gold and silver rates today, say experts","u":"https://www.livemint.com/market/stock-market-news/titan-kalyan-jewellers-pc-jeweller-to-lalithaa-jewellery-stocks-dip-up-to-5-as-gold-silver-rate-crash-buy-or-wait-11796962402627.html","s":"Mint Markets","m":"1h","o":[],"big":0,"th":"","n":"rs,","nl":"PC Jeweller to"},{"sec":"Markets","t":"Asian stocks tumble as US inflation data, AI concerns trigger selloff","p":"Shares tumbled Friday in Asia after the latest update on inflation pulled US stocks sharply lower, while US futures also declined and oil prices fell about 2 per cent. On Thursday, the government reported that US consumers had to pay 3.7 per cent more for food","u":"https://www.business-standard.com/markets/news/asian-stocks-tumble-as-us-inflation-data-ai-concerns-trigger-selloff-126121100282_1.html","s":"Business Standard Markets","m":"1h","o":[],"big":0,"th":"","n":"2 %","nl":"Asian stocks tumble"},{"sec":"Markets","t":"Bitcoin price today fails to hold rebound, slips to $46,000 levels amid AI fears — Here's what experts say on outlook","p":"Crypto price today: Bitcoin fell below $48,000 as concerns about further US Fed interest rate increases, AI and quantum-computing risks weighed on sentiment. Here's what experts feel about the outlook…&nbsp;","u":"https://www.livemint.com/market/cryptocurrency/bitcoin-price-today-fails-to-hold-rebound-slips-to-46-000-levels-amid-fears-over-ai-heres-what-experts-say-on-outlook-11796960320506.html","s":"Mint Markets","m":"1h","o":[],"big":0,"th":"","n":"$46,000","nl":"levels amid AI"},{"sec":"Markets","t":"RIL stock down 9% from Nov high; Brokerages turn cautious; what charts say?","p":"RIL stock outlook: Om Mehra of SAMCO Securities says that Reliance is testing the supertrend support on the daily chart; with key moving averages indicating at a mixed trend in the near-term.","u":"https://www.business-standard.com/markets/news/ril-stock-down-9-from-nov-high-brokerages-turn-cautious-what-charts-say-126121000765_1.html","s":"Business Standard Markets","m":"1h","o":[],"big":0,"th":"","n":"9%","nl":"from Nov high;"},{"sec":"Markets","t":"AU Small Finance Bank shares jump 3% after record ₹6,000-crore QIP","p":"The issue received a strong response from institutional investors and was oversubscribed nearly five times, with bids exceeding ₹19,000 crore.","u":"https://www.business-standard.com/markets/news/au-small-finance-bank-shares-jump-3-after-record-6-000-crore-qip-126121100257_1.html","s":"Business Standard Markets","m":"1h","o":[],"big":0,"th":"","n":"3%","nl":"after record ₹6,000-crore"},{"sec":"Markets","t":"One Mobikwik Solutions share price zooms 12% on heavy volume","p":"Recently, One Mobikwik Solutions' online payment aggregator Zaakpay announced a partnership with NPCI Bharat BillPay.","u":"https://www.business-standard.com/markets/news/one-mobikwik-solutions-share-price-zooms-12-on-heavy-volume-126121100256_1.html","s":"Business Standard Markets","m":"1h","o":[],"big":0,"th":"","n":"12%","nl":"on heavy volume"},{"sec":"Markets","t":"Multibagger stock: Sterlite Technologies shares plunge 30% in 3 months; what's behind fall and what should investors do?","p":"Multibagger stock: Sterlite Technologies shares have rallied 477 per cent in 2026 so far. Analyst said that the stock is currently in a downtrend due to profit book and concerns over AI capex.&nbsp;","u":"https://www.livemint.com/market/stock-market-news/multibagger-stock-sterlite-technologies-shares-plunge-30-in-3-months-whats-behind-fall-and-what-should-investors-do-11796964517581.html","s":"Mint Markets","m":"1h","o":[],"big":0,"th":"","n":"30%","nl":"in 3 months;"},{"sec":"Markets","t":"Ride-hailing company InDrive eyes IPO in early 2027","p":"InDrive is setting its sights on a potential initial public offering in the United States for the upcoming year, aiming to enhance its services. Founded in Siberia, the company now operates out of California, serving emerging markets. With nearly 460 million d","u":"https://economictimes.indiatimes.com/markets/us-stocks/news/ride-hailing-company-indrive-eyes-ipo-in-early-2027/articleshow/136642930.cms","s":"Economic Times Markets","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Markets","t":"Quiet debut: Integris Medtech shares list at 1% premium over IPO price","p":"The shares listed 1.48 per cent higher at ₹480 apiece on the National Stock Exchange and 0.42 per cent higher at ₹475 on the BSE.","u":"https://www.business-standard.com/markets/news/quiet-debut-integris-medtech-shares-list-at-1-premium-over-ipo-price-126121100222_1.html","s":"Business Standard Markets","m":"1h","o":[],"big":0,"th":"","n":"1%","nl":"premium over IPO"},{"sec":"Markets","t":"NSE share price extends rally, gains 2%; up 52% from October low","p":"NSE share price: In the past month, the market price of the exchange and data platform company rallied 28% against a 2.4% rise in the BSE Sensex.","u":"https://www.business-standard.com/markets/news/nse-share-price-extends-rally-gains-2-up-52-from-october-low-126121000723_1.html","s":"Business Standard Markets","m":"1h","o":[],"big":0,"th":"","n":"2%","nl":"; up 52%"},{"sec":"Markets","t":"Travelstack Tech shares list on tepid note, down 0.6% vs IPO price","p":"The listing comes after the company's ₹662.65-crore initial public offering received a total subscription of 0.96 times.","u":"https://www.business-standard.com/markets/news/travelstack-tech-shares-list-on-tepid-note-down-0-6-vs-ipo-price-126121100217_1.html","s":"Business Standard Markets","m":"2h","o":[],"big":0,"th":"","n":"0.6%","nl":"vs IPO price"},{"sec":"Markets","t":"Nasdaq readies for 23x7 digital trading","p":"Nasdaq is preparing to introduce a new trading venue for tokenised equities in the coming year. This platform will be launched in collaboration with Bank of New York and cryptocurrency exchange Kraken. The anticipated debut is scheduled for the second quarter ","u":"https://economictimes.indiatimes.com/markets/us-stocks/news/nasdaq-readies-for-23x7-digital-trading/articleshow/136642680.cms","s":"Economic Times Markets","m":"2h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Markets","t":"Quick Heal share price surges 66% in 8 sessions, up 5% today: What's driving the sudden rally in AI cybersecurity stock?","p":"Quick Heal Technologies shares have surged about 66% in eight trading sessions as concerns about AI-driven cyber threats renew interest in cybersecurity stocks. The rally appears sector-led, with no fresh company-specific announcement cited.&nbsp;","u":"https://www.livemint.com/market/stock-market-news/quick-heal-share-price-surges-66-in-8-sessions-up-4-today-whats-driving-the-sudden-rally-in-ai-cybersecurity-stock-11796962373823.html","s":"Mint Markets","m":"2h","o":[],"big":0,"th":"","n":"66%","nl":"in 8 sessions,"},{"sec":"Markets","t":"What happens to US dollar if AI bubble bursts? 3 reasons Deutsche Bank is worried","p":"Deutsche Bank says the US dollar could weaken faster than it did after the dot-com bust if AI optimism fades.","u":"https://www.livemint.com/market/what-happens-to-the-us-dollar-if-the-ai-bubble-bursts-3-reasons-deutsche-bank-is-worried-11796961321933.html","s":"Mint Markets","m":"2h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Markets","t":"Graphite India among 4 stocks closing below VWAP","p":"Four Nifty 500 stocks, including Graphite India, Elecon Engineering and Samvardhana Motherson International, closed more than 2% below their respective VWAPs on December 10, signalling weakness in their intraday price trends.","u":"https://economictimes.indiatimes.com/markets/stocks/news/graphite-india-among-4-stocks-closing-below-vwap/slideshow/136642038.cms","s":"Economic Times Markets","m":"2h","o":[],"big":0,"th":"","n":"2%","nl":"Graphite India among"},{"sec":"Markets","t":"Swiggy among 4 Nifty 500 stocks showing RSI trending up","p":"Four Nifty 500 stocks, including Swiggy, Capri Global Capital, KEC International and Aavas Financiers, featured in StockEdge's RSI Trending Up scan on December 11. The stocks recorded RSI readings above 50, indicating strengthening price momentum. All four sto","u":"https://economictimes.indiatimes.com/markets/stocks/news/swiggy-among-4-nifty-500-stocks-showing-rsi-trending-up/slideshow/136641911.cms","s":"Economic Times Markets","m":"3h","o":[],"big":0,"th":"","n":"rs,","nl":"Swiggy among 4"},{"sec":"Markets","t":"Gold, silver rates today India, 11 December: Test for MCX prices as soft inflation fails to ease US Fed rate hike buzz","p":"Gold, silver rates today India, 11 December: The MCX gold rate today is down by over ₹2000, whereas the MCX silver rate is down by nearly ₹5000 during the early morning session","u":"https://www.livemint.com/market/stock-market-news/gold-silver-rates-today-india-11-december-test-for-mcx-prices-as-soft-inflation-fails-to-ease-us-fed-rate-hike-buzz-11796956795916.html","s":"Mint Markets","m":"3h","o":[],"big":0,"th":"","n":"₹2000,","nl":"ease US Fed"},{"sec":"India business","t":"Sensex today | Stock Market Live: Sensex down over 200 pts, Nifty around 25,650 on US Fed signals","p":"Sensex, Nifty, Share Prices Live: Markets opened lower on Friday after the US Federal Reserve raised interest rates and signalled further increases, triggering a sell-off in global markets.","u":"https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-11-december-2026/article71799429.ece","s":"The Hindu BusinessLine","m":"5m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"Max Healthcare edges up 1%; shares rally 16% in a month","p":"The hospital chain’s shares extend their recent rally after strong Q2 results, significantly outperforming the benchmark index over the past month.","u":"https://www.thehindubusinessline.com/markets/stock-markets/max-healthcare-edges-up-1-shares-rally-16-in-a-month/article71802910.ece","s":"The Hindu BusinessLine","m":"8m","o":[],"big":0,"th":"","n":"1%","nl":"; shares rally"},{"sec":"India business","t":"Minda Corp to invest ₹127 crore in auto-parts expansion, Japanese JV","p":"Of the ₹97 crore earmarked for the two plants, ₹60 crore will be invested in a wiring-harness facility at Pithampur in Madhya Pradesh and ₹37 crore in a connecting-systems facility at Greater Noida in Uttar Pradesh","u":"https://www.thehindubusinessline.com/companies/minda-corp-to-invest-127-crore-in-auto-parts-expansion-japanese-jv/article71801444.ece","s":"The Hindu BusinessLine","m":"8m","o":[],"big":0,"th":"","n":"₹127 cr","nl":"in auto-parts expansion,"},{"sec":"India business","t":"Repsol, Reliance, ONGC close to signing Venezuela oil deal","p":"Under the proposed deal, Petroleos de Venezuela SA, or PDVSA, will cede operation of a project in the Orinoco Belt to the joint venture between Repsol and its Indian partners","u":"https://www.thehindubusinessline.com/companies/repsol-reliance-ongc-close-to-signing-venezuela-oil-deal/article71802975.ece","s":"The Hindu BusinessLine","m":"8m","o":["Business Standard Companies"],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"Tata Motors to hike commercial vehicle prices by up to 2% from January 2027","p":"The price revision comes amid rising commodity prices and input costs, which the automaker said prompted the latest adjustment","u":"https://www.business-standard.com/companies/news/tata-motors-to-hike-commercial-vehicle-prices-by-up-to-2-from-january-2027-126121100383_1.html","s":"Business Standard Companies","m":"8m","o":[],"big":0,"th":"","n":"2%","nl":"from January 2027"},{"sec":"India business","t":"Atomberg Technologies IPO subscribed 45% within two hours of opening, should you subscribe?","p":"Brokerage firms SBI Securities and Anand Rathi recommend subscribing to the issue for a long-term investment horizon","u":"https://www.thehindubusinessline.com/markets/atomberg-technologies-ipo-subscribed-45-within-two-hours-of-opening-should-you-subscribe/article71802949.ece","s":"The Hindu BusinessLine","m":"14m","o":[],"big":0,"th":"","n":"45%","nl":"within two hours"},{"sec":"India business","t":"RIL, Centre amicably settle KG basin gas migration dispute through mediation: SC","p":"The top court was hearing the appeals of RIL, BP Exploration (Alpha) Ltd and Niko (NECO) Ltd against a Delhi HC verdict that set aside an arbitral award in their favour in the dispute with the Centre","u":"https://www.thehindubusinessline.com/companies/ril-centre-amicably-settle-kg-basin-gas-migration-dispute-through-mediation-sc/article71802932.ece","s":"The Hindu BusinessLine","m":"16m","o":["Mint Companies"],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"NTPC shares climb 2% to lead Nifty gainers","p":"The stock opened flat at ₹313.55, slipped to a low of ₹312.35, and then climbed to an intraday high of ₹321.95","u":"https://www.thehindubusinessline.com/markets/stock-markets/ntpc-shares-climb-2-to-lead-nifty-gainers/article71802920.ece","s":"The Hindu BusinessLine","m":"21m","o":[],"big":0,"th":"","n":"2%","nl":"to lead Nifty"},{"sec":"India business","t":"KG Basin Case: Reliance Industries, Govt reach settlement through mediation - What was the matter all about? Explained","p":"KG Basin case: Reliance Industries Limited (RIL) and the Central government on Friday reached a settlement in the KG Basin case through a mediation.","u":"https://www.livemint.com/companies/kg-basin-case-reliance-industries-govt-reach-settlement-through-mediation-what-was-the-matter-all-about-explained-11796968951142.html","s":"Mint Companies","m":"31m","o":["Business Standard Companies"],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"TVS family feud: Venu Srinivasan, son reject mediation in property dispute","p":"TVS Motor chairman Venu Srinivasan and his son Sudarshan informed the Madras High Court on Thursday that they are unwilling to participate in court-appointed mediation in the partition suit filed by Venu's daughter Lakshmi. In the absence of a consensus for me","u":"https://www.business-standard.com/companies/news/tvs-family-feud-venu-srinivasan-son-reject-mediation-in-property-dispute-126121100332_1.html","s":"Business Standard Companies","m":"31m","o":["Mint Companies"],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"Goldman Sachs, others lap up Meesho shares worth ₹1,865 cr via block deals","p":"A total of 7 crore shares, or a 1.51% stake in Bengaluru-based Meesho, change hands in transactions executed at an average price of ₹266.51 apiece","u":"https://www.thehindubusinessline.com/markets/goldman-sachs-others-lap-up-meesho-shares-worth-1865-cr-via-block-deals/article71802903.ece","s":"The Hindu BusinessLine","m":"34m","o":[],"big":0,"th":"","n":"₹1,865 cr","nl":"via block deals"},{"sec":"India business","t":"Andhra cabinet approves Bay Tech City in Vizag to be North Andhra's growth engine","p":"The ‘Bay Tech City’, recommended by Niti Aayog, will be developed as a world-class city for special coastal development, says official press release","u":"https://www.thehindubusinessline.com/news/national/andhra-cabinet-approves-bay-tech-city-in-vizag-to-be-north-andhras-growth-engine/article71802612.ece","s":"The Hindu BusinessLine","m":"44m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"HDFC Bank flat as stock hovers near ₹854","p":"The stock opened at ₹849, touched a low of ₹848 and a high of ₹856.95, against Thursday’s close of ₹854. Sellers accounted for 62.25% of total traded quantity","u":"https://www.thehindubusinessline.com/markets/stock-markets/hdfc-bank-flat-as-stock-hovers-near-854/article71802877.ece","s":"The Hindu BusinessLine","m":"49m","o":[],"big":0,"th":"","n":"₹854","nl":"HDFC Bank flat"},{"sec":"India business","t":"IMD update: Severe cyclone Kaani crosses Maldives coast; heavy rain, winds to persist","p":"The cyclone prompted the government to declare a state of national disaster on Thursday. President Mohamed Muizzu warned of “significant risks” to life and property, according to agency reports","u":"https://www.thehindubusinessline.com/economy/agri-business/imd-update-severe-cyclone-kaani-crosses-maldives-coast-heavy-rain-winds-to-persist/article71802835.ece","s":"The Hindu BusinessLine","m":"54m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"Gold heads for weekly loss on firm dollar, Fed tightening outlook","p":"Spot gold down 3.7% so far this week; US dollar flirts with 21-month peak","u":"https://www.thehindubusinessline.com/markets/gold/gold-heads-for-weekly-loss-on-firm-dollar-fed-tightening-outlook/article71802795.ece","s":"The Hindu BusinessLine","m":"55m","o":[],"big":0,"th":"","n":"3.7%","nl":"ly loss on"},{"sec":"India business","t":"Govt bonds ride Treasury rally before new 10-year sale","p":"The benchmark 6.94% 2036 ​bond yield fell 3 basis points to ⁠7.2264% by 10:25 am","u":"https://www.thehindubusinessline.com/markets/govt-bonds-ride-treasury-rally-before-new-10-year-sale/article71802798.ece","s":"The Hindu BusinessLine","m":"59m","o":[],"big":0,"th":"","n":"6.94%","nl":"asury rally before"},{"sec":"India business","t":"Silverton Industries' ₹425-cr IPO to open on Dec 16; price band fixed at ₹68-72","p":"The company has fixed the price band at ₹68-72 per equity share, valuing it at over ₹2,000 crore at the upper end of the band","u":"https://www.thehindubusinessline.com/markets/stock-markets/silverton-industries-425-cr-ipo-to-open-on-dec-16-price-band-fixed-at-68-72/article71802758.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"₹425","nl":"-cr IPO to"},{"sec":"India business","t":"Cyclone Kaani: Fishing restrictions in southern Keralam, Lakshadweep coasts","p":"The weather department has also advised fishermen not to venture into the sea off the southern Tamil Nadu coast, the Gulf of Mannar, the Bay of Bengal, the Maldives coa and the southeastern Arabian Sea until December 14","u":"https://www.thehindubusinessline.com/news/cyclone-kaani-fishing-restrictions-in-southern-keralam-lakshadweep-coasts/article71802719.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"IPO listings today: TMC Transformers, Integris Medtech and Travelstack Tech make contrasting stock market debuts","p":"TMC Transformers lists at a premium and extends gains, while Integris Medtech trades higher after a muted debut and Travelstack Tech faces selling pressure.","u":"https://www.thehindubusinessline.com/markets/ipo-listings-today-tmc-transformers-integris-medtech-and-travelstack-tech-make-contrasting-stock-market-debuts/article71802808.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"rs,","nl":"Integris Medtech and"},{"sec":"India business","t":"StanChart, Ficci ink pact to create India Investment Framework to assist global businesses","p":"The MoU sets out to identify priority sectors, host introductory sessions on the Indian business ecosystem, and connect investors with potential Indian partners, aiming to streamline the investment process and boost foreign investment in India","u":"https://www.thehindubusinessline.com/money-and-banking/stanchart-ficci-ink-pact-to-create-india-investment-framework-to-assist-global-businesses/article71802623.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"rs,","nl":"tment Framework to"},{"sec":"India business","t":"APPL Containers' ₹307-cr IPO to open on Dec 17","p":"The proposed offering comprises a fresh issue of 12.3 lakh equity shares and an Offer For Sale of 25.15 lakh shares by promoters","u":"https://www.thehindubusinessline.com/markets/appl-containers-307-cr-ipo-to-open-on-dec-17/article71802759.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"₹307","nl":"-cr IPO to"},{"sec":"India business","t":"Nifty Prediction Today – December 11, 2026: Nifty 50 Futures: Crucial support coming up","p":"Nifty 50 December Futures Contract has to sustain above 25,670 to avoid more fall","u":"https://www.thehindubusinessline.com/portfolio/technical-analysis/nifty-prediction-today-december-11-2026-nifty-50-futures-crucial-support-coming-up/article71802800.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"OYO IPO opens: Should investors subscribe to PRISM’s ₹3,350 crore issue?","p":"At the upper end of the price band, the IPO has become the lowest-priced mainboard offering in terms of per-share issue price in the past decade","u":"https://www.thehindubusinessline.com/markets/stock-markets/oyo-ipo-opens-should-investors-subscribe-to-prisms-3350-crore-issue/article71802752.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"₹3,350 cr","nl":"issue?"},{"sec":"India business","t":"Stocks to watch, Dec 11: CUMI, MTAR Tech, Praj, Milky Mist, Walchandnagar, NLC India, Gland Pharma, Lupin","p":"Here are the stocks that are most likely to see significant action today","u":"https://www.thehindubusinessline.com/markets/stocks-in-focus-dec-11-cumi-mtar-tech-praj-milky-mist-walchandnagar-nlc-india-gland-pharma-lupin-minda-corp-global-defence-heritage-foods-and-india-glycols-among-others/article71802530.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"Nvidia CEO Jensen Huang's apology does little to calm roiling anger on Capitol Hill","p":"Huang confounded and angered lawmakers with his professed ignorance of the security risks involved, particularly over his relationship with Alice Huang","u":"https://www.thehindubusinessline.com/news/world/nvidia-ceo-jensen-huangs-apology-does-little-to-calm-roiling-anger-on-capitol-hill/article71802665.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"Rupee rises 8 paise to 92.65 against US dollar in early trade","p":"At the interbank foreign exchange market, the rupee opened at 92.77","u":"https://www.thehindubusinessline.com/markets/forex/rupee-rises-8-paise-to-9265-against-us-dollar-in-early-trade/article71802754.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"1 din se chal raha","n":"","nl":""},{"sec":"India business","t":"Govt committed to set up three chemical parks to boost domestic production","p":"Government plans three modern chemical parks under BHAVYA Rasayan, aiming to boost domestic manufacturing, infrastructure and feedstock security","u":"https://www.thehindubusinessline.com/news/national/govt-committed-to-set-up-three-chemical-parks-to-boost-domestic-production/article71802620.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"India business","t":"7-Eleven India GSC growing 35-40% annually; brings in more global responsibilities","p":"The India centre deepens its global role, expanding beyond technology into business functions and AI.","u":"https://www.thehindubusinessline.com/companies/7-eleven-india-gsc-growing-35-40-annually-brings-in-more-global-responsibilities/article71791513.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"40%","nl":"annually; brings in"},{"sec":"India business","t":"Enterprise voice AI market to reach ₹7,000 crore: Report","p":"The report further said that budgets are set to keep pace, with 95% of enterprises expecting to move into a higher voice AI spending band next financial year and 60% already budgeting at least ₹1 crore a year","u":"https://www.thehindubusinessline.com/info-tech/enterprise-voice-ai-market-to-reach-7000-crore-report/article71802714.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"₹7,000 cr","nl":": Report"},{"sec":"India business","t":"Crude oil price today: Brent futures fall amid Iran war developments, Netanyahu’s departure","p":"Brent crude slips to $88.13 a barrel and WTI falls to $79.85, while MCX crude oil futures decline over 2% amid shifting geopolitical developments in West Asia.","u":"https://www.thehindubusinessline.com/markets/commodities/crude-oil-price-today-brent-futures-fall-amid-iran-war-developments-netanyahus-departure/article71802712.ece","s":"The Hindu BusinessLine","m":"1h","o":[],"big":0,"th":"","n":"$88.13","nl":"futures fall amid"},{"sec":"Policy","t":"केन्द्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने आधुनिक तमिल साहित्य के निर्माता, सुब्रमण्यम भारती जी को उनकी जयंती पर श्रद्धांजलि दी","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348156","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"भारत में “माइस”(MICE) पर्यटन","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348127","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"प्रधानमंत्री श्री नरेन्द्र मोदी की चेक गणराज्य के प्रधानमंत्री से मुलाकात","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348128","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"भारत-चेक गणराज्य संयुक्त वक्तव्य","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348129","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"चेक रिपब्लिक के प्रधानमंत्री के साथ जॉइंट प्रेस स्टेटमेंट के दौरान प्रधानमंत्री का प्रेस स्टेटमेंट","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348113","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"प्रधानमंत्री की चेक गणराज्य की यात्रा के दौरान प्राप्‍त उपलब्धियों की सूची","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348124","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"मैसेजिंग ऐप प्रदाताओं को सिम बाइंडिंग का चरणबद्ध कार्यान्वयन सुनिश्चित करने के निर्देश","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348116","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"वस्त्र मंत्रालय के विकास आयुक्त (हस्तशिल्प) ने एआईएसीए के सहयोग से ‘क्राफ्टकथा 2.0’ का आयोजन किया","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348117","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"भारत में गरीबी कम करने में खाद्य सुरक्षा और उपभोक्ता संरक्षण महत्वपूर्ण भूमिका निभाते हैं: श्री प्रल्हाद जोशी","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348126","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"केंद्रीय गृह एवं सहकारिता मंत्री श्री अमित शाह ने कहा - नशीले पदार्थों के कार्टेलों के खिलाफ हमारी निर्णायक कार्रवाई जारी","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348015","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"भारत-अमेरिका ऊर्जा सुरक्षा साझेदारी का शुभारंभ","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348037","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"केंद्रीय मंत्री ज्योतिरादित्य एम. सिंधिया ने एनईसी (एसओएनईसी) की योजनाओं पर संसदीय सलाहकार समिति की बैठक की अध्यक्षता की","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348041","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"विधानसभा आम चुनाव 2027: ईसीआई ने शुरू की मणिपुर से चुनाव तैयारियों की समीक्षा","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348030","s":"PIB Releases","m":"","o":[],"big":0,"th":"21 din se chal raha","n":"","nl":""},{"sec":"Policy","t":"शिक्षा मंत्री श्री प्रह्लाद जोशी ने केंद्रीय विद्यालय संगठन (केवीएस) के लिए सामाजिक आचरण और स्वच्छता कार्यक्रम का शुभारंभ किया","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348032","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"काशी तमिल संगमम 5.0 का 13वां दिन – छठे जत्थे के प्रतिनिधिमंडल में शामिल महिलाओं ने प्रयागराज में आध्यात्मिक स्थलों का भ्रमण किया","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348040","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"संचार मंत्रालय ने लगभग 50 करोड़ नागरिकों के गरीबी से बाहर निकलने की भारत की ऐतिहासिक उपलब्धि का जश्न मनाया","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348036","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"भारत और ब्रिटेन ने आज नई दिल्ली में 14वें आर्थिक एवं वित्तीय संवाद (ईएफडी) का आयोजन किया","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348021","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"हितधारकों की भागीदारी को मजबूत करने और प्लेटफ़ॉर्म की दक्षता में सुधार के लिए जेम द्वारा विक्रेता संवाद का आयोजन","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348031","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"राष्ट्रीय मानवाधिकार आयोग (एनएचआरसी) ने 'जलवायु विरासत: भारत में बाल अधिकार, अंतरपीढ़ीगत समानता और जलवायु न्याय' विषय पर राष्ट्रीय सम्मेलन का आयोजन किया","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2347998","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"पहले ‘नशा मुक्ति संकल्प दिवस’ पर राष्ट्र ने नशा मुक्त भारत के लिए लिया सामूहिक संकल्प; देशभर में प्रत्येक माह की 10 तारीख को मनाया जाएगा ‘नशा मुक्ति संकल्प दिवस’","p":"","u":"https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2348004","s":"PIB Releases","m":"","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"India to outpace China as ADB lifts FY27 growth forecast to 7.1%: What’s driving growth?","p":"ADB raised India’s FY27 growth forecast to 7.1%, citing resilient consumption, investment and stronger exports, while keeping its FY28 projection unchanged. It cut China’s forecasts to 4.5% for 2026 and 4.4% for 2027.","u":"https://www.livemint.com/economy/india-to-outpace-china-as-adb-projects-7-1-growth-in-fy27-what-is-driving-the-gap-11796964827713.html","s":"Mint Economy","m":"1h","o":[],"big":0,"th":"","n":"7.1%","nl":": What’s driving"},{"sec":"Policy","t":"India, Czech Republic elevate ties to strategic level, target triple trade","p":"India and the Czech Republic on Thursday elevated their ties to a strategic partnership and set a goal to triple annual two-way trade over five years, following talks in Prague between Prime Minister Narendra Modi and Czech Prime Minister Andrej Babis. The two","u":"https://www.business-standard.com/external-affairs-defence-security/news/india-czech-republic-elevate-ties-to-strategic-level-target-triple-trade-126121100019_1.html","s":"Business Standard Economy","m":"4h","o":[],"big":0,"th":"","n":"rs,","nl":"India, Czech Republic"},{"sec":"Policy","t":"Data recap: US Fed hike, agriculture census, SpiceJet’s woes","p":"In this weekly Plain Facts compilation, we present to you data-based insights, with easy-to-read charts, to help you delve deeper into the stories reported by Mint in the week gone by.","u":"https://www.livemint.com/economy/us-fed-rate-hike-fomc-2027-tata-motors-pv-sales-spicejet-crisis-ipl-brand-value-11796889966092.html","s":"Mint Economy","m":"5h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"Retail inflation likely hit 39-month high of 6.3% in November: Mint poll","p":"The combination of elevated food inflation and broadening non-food pressures raises the risk of second-round effects, potentially making disinflation more difficult.","u":"https://www.livemint.com/economy/retail-inflation-likely-hit-39-month-high-of-6-3-in-november-mint-poll-11796897153925.html","s":"Mint Economy","m":"5h","o":[],"big":0,"th":"","n":"6.3%","nl":"in November: Mint"},{"sec":"Policy","t":"Critical minerals in focus as India, US launch energy security alliance","p":"India and the United States on Thursday formally launched an Energy Security Partnership to expand bilateral energy trade and investment, diversify supply chains and deepen cooperation in emerging technologies, including critical minerals, the two countries sa","u":"https://www.business-standard.com/economy/news/critical-minerals-in-focus-as-india-us-launch-energy-security-alliance-126121001355_1.html","s":"Business Standard Economy","m":"12h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"UK eyes £1.7 billion investment in India by 2031; dual listing talks on","p":"India and the UK are working towards dual listings between London and GIFT City, while British International Investment plans to invest £1.7 billion in India by 2031","u":"https://www.business-standard.com/economy/news/uk-eyes-1-7-billion-investment-in-india-by-2031-dual-listing-talks-on-126121001444_1.html","s":"Business Standard Economy","m":"14h","o":[],"big":0,"th":"","n":"1.7 bn","nl":"investment in India"},{"sec":"Policy","t":"UK Chancellor Healey calls for full India-UK FTA rollout amid Scotch row","p":"UK Chancellor John Healey welcomed Finance Minister Nirmala Sitharaman's involvement in resolving the tariff dispute and confirmed the release of 50,000 litres of whisky","u":"https://www.business-standard.com/economy/news/uk-chancellor-healey-calls-for-full-india-uk-fta-rollout-amid-scotch-row-126121001399_1.html","s":"Business Standard Economy","m":"14h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Policy","t":"Govt unveils new highway PPP model for projects with low traffic density","p":"The new BOT Toll-cum-Annuity model offers developers an additional 25 per cent of the project cost as risk-free annuities beyond the existing 40 per cent VGF cap","u":"https://www.business-standard.com/economy/news/govt-unveils-new-highway-ppp-model-for-projects-with-low-traffic-density-126121001362_1.html","s":"Business Standard Economy","m":"15h","o":[],"big":0,"th":"","n":"25 %","nl":"Govt unveils new"},{"sec":"Policy","t":"UK development finance body plans £1.7bn investment in India by 2031","p":"British International Investment plans to invest £1.7 billion in India by 2031, focusing on renewable energy, electric mobility and industrial decarbonisation.","u":"https://www.business-standard.com/economy/news/uk-development-finance-body-plans-1-7bn-investment-in-india-by-2031-126121001264_1.html","s":"Business Standard Economy","m":"16h","o":[],"big":0,"th":"1 din se chal raha","n":"1.7 bn","nl":"by 2031"},{"sec":"Policy","t":"FarmX inks ₹2,000 crore deal with Odisha for farm automation, e-tractors","p":"The proposed investment will focus on agricultural automation, farm equipment and electric tractor manufacturing, with Japan's GEC exploring manufacturing support","u":"https://www.business-standard.com/economy/news/farmx-inks-2-000-crore-deal-with-odisha-for-farm-automation-e-tractors-126121001241_1.html","s":"Business Standard Economy","m":"16h","o":[],"big":0,"th":"1 din se chal raha","n":"₹2,000 cr","nl":"deal with Odisha"},{"sec":"AI and tech","t":"Big Walk developer says ‘Free Palestine’ and calls for Xbox boycott at The Game Awards","p":"Big Walk games studio House House just won the Games for Impact award at The Game Awards, and developer Jake Strasser had a message for the crowd that received 25 seconds of applause: \"Free Palestine.\" After giving the audience nearly half a minute to clap and","u":"https://www.theverge.com/news/1054482/big-walk-developer-says-free-palestine-and-calls-for-xbox-boycott-at-the-game-awards","s":"The Verge","m":"3h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"US govt and frontier AI labs plotting to kill off open-weight AI models?","p":"Article URL: https://twitter.com/franzbruckhoff/status/2130839147124519241 Comments URL: https://news.ycombinator.com/item?id=50847856 Points: 397 # Comments: 192","u":"https://twitter.com/franzbruckhoff/status/2130839147124519241","s":"Hacker News Front Page","m":"4h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Fallout season 3 streams in the summer","p":"It's looking like a post-apocalyptic summer in 2027. Amazon revealed that season 3 of its live-action Fallout series will debut next summer, and we also got a very brief teaser trailer hinting at what's in store. It's less than a minute long, but the clip show","u":"https://www.theverge.com/entertainment/1054431/fallout-season-3-trailer-amazon-prime-video","s":"The Verge","m":"4h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"The next BioShock is a new shooter called Memento Mori","p":"BioShock is back in a big way. At The Game Awards, 2K announced details about two upcoming BioShock titles: a new game called BioShock Memento Mori and a remake of the original that kicked off the franchise. Memento Mori doesn't have a release window, but the ","u":"https://www.theverge.com/games/1054313/bioshock-memento-mori-remake","s":"The Verge","m":"5h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Nvidia’s stock gives back its Huang bump entirely","p":"Jensen Huang received a hero's welcome on Nov. 23. Less than three weeks later, Nvidia's stock has given back virtually all of the gains that came with it.","u":"https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/","s":"TechCrunch AI","m":"5h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"The Game Awards 2026: All the biggest news and trailers","p":"Another edition of The Game Awards has come and gone, and this year it was a jam-packed showcase in more ways than one. Big Walk developer House House made headlines not just by winning awards, but by using the opportunity onstage to say “Free Palestine” and c","u":"https://www.theverge.com/entertainment/1053900/the-game-awards-2026-news-trailers-announcements","s":"The Verge","m":"6h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"NIH director says \"Havana syndrome\" research was manipulated, unethical","p":"Jay Bhattacharya says another investigation will be conducted outside NIH.","u":"https://arstechnica.com/health/2026/12/nih-director-says-havana-syndrome-research-was-manipulated-unethical/","s":"Ars Technica","m":"8h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"The Odyssey 4K Blu-ray is supposed to look that way","p":"Christopher Nolan isn't a stranger to criticism when it comes to the choices made for the disc releases of his films. Even some theatrical decisions have sent the internet into rage: Tenet's dialogue was criticized for being low in the mix, and I remember miss","u":"https://www.theverge.com/tech/1053988/odyssey-4k-blu-ray-look-is-deliberate-choice","s":"The Verge","m":"8h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude","p":"Apple now lets HomeView users talk with third-party AI chatbots like ChatGPT, Gemini, and Claude thanks to HomeView Software Version 27.3, which launched today as the first major software update for the recently-released smart display, as reported by 9to5Mac. ","u":"https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants","s":"The Verge","m":"8h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"The PlayStation 5 is back in stock, likely for a very limited time (update: sold out)","p":"Editor’s note, December 10th: Both Sony and Amazon appear to have sold out of the PlayStation 5 Digital Edition, at least for the time being. Sony’s PlayStation 5 has been very difficult to find in stock this season. You can blame RAMageddon, which was a facto","u":"https://www.theverge.com/gadgets/1053926/sony-playstation-5-digital-edition-pro-restock-holiday-2026","s":"The Verge","m":"8h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling","p":"Nvidia CEO Jensen Huang says the company will adopt a new compliance policy in response to concerns about chip smuggling. In remarks prepared for a closed-door hearing before the US House Intelligence Committee, Huang says Nvidia will \"retain ownership\" of the","u":"https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing","s":"The Verge","m":"9h","o":["TechCrunch AI"],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Here is Jensen Huang’s plan to stop Nvidia chip diversion","p":"The embattled Nvidia CEO testified in Congress for the third time this month.","u":"https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/","s":"TechCrunch AI","m":"9h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Google engineer resigns over ‘reckless pace of AI development’","p":"After 14 years at Google, engineer Jeff Klingner has publicly resigned over the firm's break with its stance on building AI weapons and its \"reckless pace of AI development.\"","u":"https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/","s":"TechCrunch AI","m":"9h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Critical Windows vulnerability is under mass exploitation by a hacker free-for-all","p":"Thousands of organizations have already been hit by NemesIIS exploits. Many may not know it.","u":"https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/","s":"Ars Technica","m":"9h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Bring back netbooks please","p":"Article URL: https://jetgirl.art/bring-back-netbooks-please/ Comments URL: https://news.ycombinator.com/item?id=50844197 Points: 322 # Comments: 339","u":"https://jetgirl.art/bring-back-netbooks-please/","s":"Hacker News Front Page","m":"9h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Visualizing code helps a lot","p":"Article URL: https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot Comments URL: https://news.ycombinator.com/item?id=50843876 Points: 209 # Comments: 83","u":"https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot","s":"Hacker News Front Page","m":"10h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"GitLab pushes a prompt injection to every instance","p":"Article URL: https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/ Comments URL: https://news.ycombinator.com/item?id=50843712 Points: 551 # Comments: 303","u":"https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/","s":"Hacker News Front Page","m":"10h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Attention really is all you need","p":"Article URL: https://nickalexander.org/attention-really-is-all-you-need.html Comments URL: https://news.ycombinator.com/item?id=50843521 Points: 480 # Comments: 175","u":"https://nickalexander.org/attention-really-is-all-you-need.html","s":"Hacker News Front Page","m":"10h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"The FCC has failed to whack DJI’s latest mole","p":"This summer, it seemed like Xtra - the company that barely disguises DJI cameras - was about to get smacked down by the US government. In July, it abruptly canceled all preorders for its modified DJI Pocket 4P after the FCC launched an investigation, partly ba","u":"https://www.theverge.com/gadgets/1053232/xtra-tech-camera-fcc-muse-2-pro-on-sale-in-us-despite-ban","s":"The Verge","m":"10h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Amazon will release mobile AI gadgets in 2027. Customers “want it,” Panay says.","p":"Panos Panay hints at smart glasses and various form factors.","u":"https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says/","s":"Ars Technica","m":"10h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Worst Car Rental Ever","p":"Article URL: http://blog.rongarret.info/2026/12/worst-car-rental-ever.html Comments URL: https://news.ycombinator.com/item?id=50843242 Points: 633 # Comments: 364","u":"http://blog.rongarret.info/2026/12/worst-car-rental-ever.html","s":"Hacker News Front Page","m":"10h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Grafana introduces open-weight models for Observability","p":"Article URL: https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/ Comments URL: https://news.ycombinator.com/item?id=50843120 Points: 234 # Comments: 15","u":"https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/","s":"Hacker News Front Page","m":"11h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Google’s new Gemini transcription models are built right into the app","p":"Google is launching two new AI models for audio transcription, and they'll be available to use inside the Gemini app, the company says. The models, Gemini Transcribe Live 1 and Gemini Transcribe 1, \"deliver higher accuracy\" and let users add as many as 1,000 c","u":"https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model","s":"The Verge","m":"11h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"The vulnerability flood is 40 years of technical debt [pdf]","p":"Article URL: https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf Comments URL: https://news.ycombinator.com/item?id=50842801 Points: 284 # Comments: 194","u":"https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf","s":"Hacker News Front Page","m":"11h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Polymarket sues Utah, says gambling ban violates First Amendment speech rights","p":"Polymarket claims speech violation after being forced to halt trading in Utah.","u":"https://arstechnica.com/tech-policy/2026/12/polymarket-sues-utah-says-gambling-ban-violates-first-amendment-speech-rights/","s":"Ars Technica","m":"11h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Gemini in Chrome can now automatically apply saved AI skills","p":"You can now have Chrome automatically apply skills, chat with Gemini to create a skill, and add reference files alongside your instructions.","u":"https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/","s":"TechCrunch AI","m":"11h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Dunk and Egg are back and a bit bored in Knight of the Seven Kingdoms S2 teaser","p":"Egg: \"Let’s go on a campaign. Siege a castle, squash a rebel lord!\"","u":"https://arstechnica.com/culture/2026/12/dunk-and-egg-are-back-and-a-bit-bored-in-knight-of-the-seven-kingdoms-s2-teaser/","s":"Ars Technica","m":"12h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Evangelion UI","p":"Article URL: https://www.ff.bio/ui/evangelion Comments URL: https://news.ycombinator.com/item?id=50842081 Points: 543 # Comments: 109","u":"https://www.ff.bio/ui/evangelion","s":"Hacker News Front Page","m":"12h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Private equity is making pet care worse, vets and owners say","p":"Article URL: https://www.berkeleyside.org/2026/12/07/private-equity-veterinarian-pet-care Comments URL: https://news.ycombinator.com/item?id=50842022 Points: 502 # Comments: 366","u":"https://www.berkeleyside.org/2026/12/07/private-equity-veterinarian-pet-care","s":"Hacker News Front Page","m":"12h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"AI and tech","t":"Gemini Notebook upgrade promises 93% fewer hallucinations","p":"Google's model upgrade promises faster and better answers in Gemini Notebook.","u":"https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/","s":"Ars Technica","m":"13h","o":[],"big":0,"th":"","n":"93%","nl":"fewer hallucinations"},{"sec":"Startups","t":"Sachin Bansal's Navi turns profitable ahead of IPO as revenue doubles","p":"The Bengaluru-based fintech posted a consolidated net profit of Rs 131 crore in H1 FY27 after two consecutive years of losses, aided by rapid lending growth and higher gains from loan transfers.","u":"https://yourstory.com/2026/12/sachin-bansals-navi-turns-profitable-ahead-of-ipo-as-revenue-doubles","s":"YourStory","m":"1m","o":["Inc42"],"big":0,"th":"","n":"₹131 cr","nl":"Sachin Bansal's Navi"},{"sec":"Startups","t":"ZFunds raises Rs 50 Cr led by Elevation Capital","p":"ZFunds said it will use the funding to scale its products and to foray into the insurance segment.","u":"https://yourstory.com/2026/12/zfunds-raises-rs-50-crore-led-by-elevation-capital","s":"YourStory","m":"17m","o":[],"big":0,"th":"","n":"₹50 Cr","nl":"led by Elevation"},{"sec":"Startups","t":"Ananya Birla-led Svatantra Microfin's Rs 2,115-cr IPO to open on Dec 16","p":"The IPO comprises a fresh issue of shares worth Rs 1,365 crore and an Offer For Sale (OFS) of Rs 750 crore by existing shareholders.","u":"https://yourstory.com/2026/12/ananya-birla-led-svatantra-microfins-rs-2115-cr-ipo-to-open-on-dec-16","s":"YourStory","m":"19m","o":["The Hindu BusinessLine"],"big":0,"th":"","n":"₹2,115","nl":"-cr IPO to"},{"sec":"Startups","t":"Fintech startup TBX raises $30M in Series C round led by Unbound","p":"TBX's platform enables businesses and financial institutions to modernise and streamline corporate banking operations. It will use the funding to scale its trade finance and commercial cards businesses and to build AI-led cash and risk intelligence for global ","u":"https://yourstory.com/2026/12/fintech-startup-tbx-raises-30m-in-series-c-round-led-by-unbound","s":"YourStory","m":"48m","o":[],"big":0,"th":"","n":"$30","nl":"M in Series"},{"sec":"Startups","t":"Wealthtech Startup ZFunds Raises ₹50 Cr To Scale AI Tools, Add Insurance","p":"Wealthtech startup ZFunds has raised ₹50 Cr (about $5.4 Mn) in a Series A funding round led by existing investor…","u":"https://inc42.com/buzz/wealthtech-startup-zfunds-raises-%e2%82%b950-cr-to-scale-ai-tools-add-insurance/","s":"Inc42","m":"57m","o":[],"big":0,"th":"","n":"₹50 Cr","nl":"To Scale AI"},{"sec":"Startups","t":"AI applications are opening new doors. Is security ready for what's inside?","p":"There is a lot of AI in your applications. Join Shilpa Raghunathan of Wiz in a webinar to learn how to spot the risks hiding in your stack, trace the attack paths, and stop threats at runtime.","u":"https://yourstory.com/2026/12/ai-applications-opening-new-doors-is-security-ready-whats-inside","s":"YourStory","m":"1h","o":[],"big":0,"th":"3 din se chal raha","n":"","nl":""},{"sec":"Startups","t":"Banking Infrastructure Startup TBX Raises $30 Mn To Expand Into Middle East, US","p":"Mumbai-based fintech startup TBX, formerly TransBnk, has raised $30 Mn (about ₹279 Cr) in a Series C funding round led…","u":"https://inc42.com/buzz/banking-infrastructure-startup-tbx-raises-30-mn-to-expand-into-middle-east-us/","s":"Inc42","m":"1h","o":[],"big":0,"th":"","n":"$30 Mn","nl":"To Expand Into"},{"sec":"Startups","t":"FabHotels Parent Travelstack Lists Flat At ₹175 On BSE","p":"FabHotels parent Travelstack Tech made a muted stock market debut today, with its shares listing at ₹175 apiece on the…","u":"https://inc42.com/buzz/fabhotels-parent-travelstack-lists-flat-at-%e2%82%b9175-on-bse/","s":"Inc42","m":"1h","o":[],"big":0,"th":"","n":"₹175","nl":"On BSE"},{"sec":"Startups","t":"Flipkart to invest Rs 57.28 Cr in Ninjacart at $700M valuation","p":"A regulatory filing indicates that Flipkart's stake in Ninjacart will increase to 12.29% following the proposed allotment of Series D1 compulsorily convertible preference shares. It also states the transaction will not result in a change in control of the comp","u":"https://yourstory.com/2026/12/flipkart-to-invest-rs-5728-cr-in-ninjacart-at-usd-700m-valuation","s":"YourStory","m":"2h","o":["Inc42"],"big":0,"th":"","n":"₹57.28 Cr","nl":"in Ninjacart at"},{"sec":"Startups","t":"Art, architecture, design: India Biennale kicks off a four-month celebration of creativity","p":"In this photo essay, we feature artistic highlights from the Purana Qila exhibits of the India Biennale 2026.","u":"https://yourstory.com/2026/12/art-architecture-design-india-biennale-creativity-photography","s":"YourStory","m":"3h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Startups","t":"OYO’s D-Street Check-In, Quick Commerce In 2026 & More","p":"PRISM Heads To D-Street OYO’s parent PRISM is stepping onto Dalal Street. Ahead of its highly-anticipated IPO, the hospitality giant…","u":"https://inc42.com/buzz/oyos-d-street-check-in-quick-commerce-in-2026-more/","s":"Inc42","m":"4h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Startups","t":"Amazon bets big on AI and exports in India; How Pratilipi built a unique platform for Indian storytelling","p":"Amazon launched a new AI tool for sellers, brought its Alexa-powered shopping assistant to India, and signed an agreement with Indian Railways, at the seventh edition of its Smbhav summit in New Delhi.","u":"https://yourstory.com/2026/12/amazon-bets-on-ai-exports-india-pratilipi-unique-platform-for-indian-storytelling","s":"YourStory","m":"4h","o":[],"big":0,"th":"","n":"rs,","nl":"How Pratilipi built"},{"sec":"Startups","t":"How Parkobot is tackling urban parking problems by monetising unused private spaces","p":"Kolkata-based Parkobot lets owners rent out empty private parking spots through a robotic barrier and an app, so drivers can book space by the hour.","u":"https://yourstory.com/2026/12/parkobot-rent-private-parking-spaces-robotic-barrier-app-kolkata","s":"YourStory","m":"5h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Startups","t":"StrictlyVC’s going to the Googleplex: Join Astro Teller and Gideon Yu February 4","p":"On February 4, our StrictlyVC event series returns with Astro Teller and Gideon Yu at the Googleplex.","u":"https://techcrunch.com/2026/12/10/strictlyvcs-going-to-the-googleplex-join-astro-teller-and-gideon-yu-february-4/","s":"TechCrunch Startups","m":"7h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Startups","t":"Runlayer nabs $90M from Iconiq, Satya Nadella, and Mustafa Suleyman","p":"This was a preemptive round that came together in under a week, according to Runlayer. It's the startup's third round in a year, bringing its total funding to $132 million.","u":"https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/","s":"TechCrunch Startups","m":"8h","o":[],"big":0,"th":"","n":"$90","nl":"M from Iconiq,"},{"sec":"Startups","t":"[Update] Centre Allows Phased Implementation Of SIM Binding After Industry Pushback","p":"Update| December 11, 2026, 11:40 IST The Centre has allowed messaging platforms such as WhatsApp and Telegram to implement SIM…","u":"https://inc42.com/buzz/govt-withdraws-sim-binding-mandate-amid-industry-outcry/","s":"Inc42","m":"9h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Startups","t":"AI fintech Rogo hits $3.75B valuation 8 months after its last mega-raise","p":"Rogo, which offers AI-powered financial analysis tools for investment banks and other money managers, has raised a $400 million Series E at a $3.75 billion valuation, co-led by Bessemer Venture Partners and General Catalyst.","u":"https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/","s":"TechCrunch Startups","m":"9h","o":[],"big":0,"th":"","n":"$3.75","nl":"B valuation 8"},{"sec":"Startups","t":"[Update] Apple Opens Seventh India Store In Hyderabad’s Kukatpally","p":"Update | December 11, 02:22 IST Apple has opened its seventh official store in India in Hyderabad. Located at Lake…","u":"https://inc42.com/buzz/apple-to-open-seventh-india-store-in-hyderabads-kukatpally/","s":"Inc42","m":"9h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Startups","t":"MHA Cracks Down On Cybercrime Syndicate, 49 Arrested Across 8 States","p":"The Indian Cyber Crime Coordination Centre (I4C), along with police officials of multiple states, have arrested 49 people in connection…","u":"https://inc42.com/buzz/mha-cracks-down-on-cybercrime-syndicate-49-arrested-across-8-states/","s":"Inc42","m":"9h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"Startups","t":"[Update] LIC & Singapore Govt Lead IPO-Bound PRISM’s ₹1,507 Cr Anchor Round","p":"Update | December 11, 01:43 IST As reported by Inc42 earlier, hospitality giant OYO’s parent PRISM has raised ₹1,507 Cr…","u":"https://inc42.com/buzz/ipo-bound-prism-nets-%e2%82%b91507-cr-from-anchor-investors/","s":"Inc42","m":"10h","o":[],"big":0,"th":"","n":"₹1,507 Cr","nl":"Anchor Round"},{"sec":"Startups","t":"IPO-Bound Atomberg Nets ₹596 Cr From Anchor Investors","p":"Ahead of commencement of the bidding for its public issue tomorrow, consumer appliances maker Atomberg Technologies has raised ₹596.4 Cr…","u":"https://inc42.com/buzz/ipo-bound-atomberg-nets-%e2%82%b9596-cr-from-anchor-investors/","s":"Inc42","m":"13h","o":[],"big":0,"th":"","n":"₹596 Cr","nl":"From Anchor Investors"},{"sec":"Startups","t":"Meesho Bulk Deals: Elevation Capital, Peak XV Partners Sell Shares Worth ₹1,866 Cr","p":"Meesho’s early backers Elevation Capital and Peak XV cumulatively sold 7 Cr shares of listed ecommerce major via block deals…","u":"https://inc42.com/buzz/meesho-bulk-deals-elevation-capital-peak-xv-partners-sell-shares-worth-%e2%82%b91866-cr/","s":"Inc42","m":"14h","o":[],"big":0,"th":"","n":"₹1,866 Cr","nl":"Meesho Bulk Deals:"},{"sec":"Startups","t":"Perfora Narrows FY26 Loss By 33% YoY To ₹7 Cr, Revenue Jumps 25%","p":"D2C oral care startup Perfora’s net loss narrowed 32.9% to ₹7 Cr in FY26 from ₹10.4 Cr in FY25. The…","u":"https://inc42.com/buzz/perfora-narrows-fy26-loss-by-33-yoy-to-%e2%82%b97-cr-revenue-jumps-25/","s":"Inc42","m":"15h","o":[],"big":0,"th":"","n":"33%","nl":"YoY To ₹7"},{"sec":"Startups","t":"Temasek Anchors HDFC AMC’s ₹2,500 Cr New-Age Sector Focused Fund","p":"HDFC Asset Management Company (HDFC AMC) has announced the first close of its new-age sector focused category II (Cat II)…","u":"https://inc42.com/buzz/temasek-anchors-hdfc-amcs-%e2%82%b92500-cr-new-age-sector-focused-fund/","s":"Inc42","m":"16h","o":[],"big":0,"th":"1 din se chal raha","n":"₹2,500 Cr","nl":"New-Age Sector Focused"},{"sec":"Startups","t":"Frido Raises ₹250 Cr To Expand Product Portfolio, Retail Footprint","p":"Pune-based consumer health startup Frido has raised ₹250 Cr ($26.9 Mn) in a funding round co-led by Claypond Capital and…","u":"https://inc42.com/buzz/frido-raises-%e2%82%b9250-cr-to-expand-product-portfolio-retail-footprint/","s":"Inc42","m":"16h","o":[],"big":0,"th":"1 din se chal raha","n":"₹250 Cr","nl":"To Expand Product"},{"sec":"Startups","t":"Ultrahuman Gets Breakthrough In Oura Dispute As US Rejects Latter’s Patent Claims","p":"Smart ring maker Ultrahuman has received a breather in its ongoing legal battle with Finnish smart ring maker Oura, after…","u":"https://inc42.com/buzz/ultrahuman-gets-breakthrough-in-oura-dispute-as-us-rejects-latters-patent-claims/","s":"Inc42","m":"17h","o":[],"big":0,"th":"1 din se chal raha","n":"","nl":""},{"sec":"Startups","t":"Fireflies.ai Eyes Cheaper India Subscriptions, Recorder Preorders To Open In Jan","p":"AI-powered meeting assistant startup Fireflies.ai will open preorders for its hardware recorder, Fly, next month, cofounder and CEO Krish Ramineni…","u":"https://inc42.com/buzz/fireflies-ai-eyes-cheaper-india-subscriptions-recorder-preorders-to-open-in-jan/","s":"Inc42","m":"17h","o":[],"big":0,"th":"1 din se chal raha","n":"","nl":""},{"sec":"Startups","t":"Travelstack IPO: Accel Rakes In ₹96 Cr, Anupam Mittal Mints 44.1X Return","p":"FabHotels’ parent Travelstack Tech’s IPO has delivered significant returns to some of its early investors, with Shaadi.com founder Anupam Mittal…","u":"https://inc42.com/buzz/travelstack-ipo-accel-rakes-in-%e2%82%b996-cr-anupam-mittal-mints-44-1x-return/","s":"Inc42","m":"18h","o":[],"big":0,"th":"1 din se chal raha","n":"₹96 Cr","nl":"Anupam Mittal Mints"},{"sec":"Startups","t":"From AI to web design: 7 Free courses worth exploring","p":"Explore 7 free online courses from IBM, Microsoft and more to develop in-demand skills and improve your career prospects.","u":"https://yourstory.com/2026/12/7-free-courses-ai-web-design-skills","s":"YourStory","m":"18h","o":[],"big":0,"th":"1 din se chal raha","n":"","nl":""},{"sec":"Startups","t":"[Update] InCred IPO Subscribed 69% On Day 2, QIBs Lead Demand","p":"Update | December 10, 2026, 17:35 IST Subscription for InCred Holdings’ IPO remained slow by the end of the second…","u":"https://inc42.com/buzz/incred-ipo-subscribed-67-on-day-2-till-now-qibs-lead-demand/","s":"Inc42","m":"18h","o":[],"big":0,"th":"1 din se chal raha","n":"69%","nl":"On Day 2,"},{"sec":"World","t":"Shortage of sanitary inspectors dominates first Vijayawada council meeting under NDA","p":"Corporators say sanitation has suffered since the city’s divisions rose from 64 to 86, leaving one sanitary inspector for two or more","u":"https://www.thehindu.com/news/national/andhra-pradesh/shortage-of-sanitary-inspectors-dominates-first-vijayawada-council-meeting-under-nda/article71801126.ece","s":"The Hindu National","m":"8m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Dr. NTRUHS records 91.54% pass percentage in BDS final year exam","p":"GSL Dental College and Hospital, Rajamahendravaram, records the highest pass percentage of 98.02%, followed by Government Dental College (RIMS), Kadapa, and Anil Neerukonda Institute of Dental Sciences, Visakhapatnam, with 97.53% each","u":"https://www.thehindu.com/news/national/andhra-pradesh/dr-ntruhs-records-9154-pass-percentage-in-bds-final-year-exam/article71799842.ece","s":"The Hindu National","m":"8m","o":[],"big":0,"th":"","n":"91.54%","nl":"pass percentage in"},{"sec":"World","t":"Tiruchi-based henchmen were approached for murdering Coimbatore pregnant woman","p":"","u":"https://www.thehindu.com/news/national/tamil-nadu/tiruchi-based-henchmen-were-approached-for-murdering-coimbatore-pregnant-woman/article71800915.ece","s":"The Hindu National","m":"9m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"SC agrees to consider T.N. Chief Secretary’s plea for exemption from appearance in Thirupparankundram contempt case","p":"Chief Secretary M. Sai Kumar and DGP Mahesh Kumar Aggarwal say they must be in Tamil Nadu for President Droupadi Murmu’s visit from December 16 to 18, a day after they were asked to appear","u":"https://www.thehindu.com/news/national/tamil-nadu/sc-agrees-to-consider-tn-chief-secretarys-plea-for-exemption-from-appearance-in-thirupparankundram-contempt-case/article71802978.ece","s":"The Hindu National","m":"9m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Escaped Vandalur tiger darted; search temporarily halted as kumki elephants brought back to zoo","p":"The kumki elephants deployed for the search have been brought back to the zoo premises to rest and feed","u":"https://www.thehindu.com/news/cities/chennai/escaped-vandalur-tiger-darted-kumki-elephants-deployed-to-track-it/article71802644.ece","s":"The Hindu National","m":"11m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Delhi professor arrested after wife found dead seven months into marriage","p":"The woman’s father alleges dowry harassment, claims husband and his family pressured her to bring ₹2 crore from parental home","u":"https://www.thehindu.com/news/cities/Delhi/delhi-professor-arrested-after-wife-found-dead-seven-months-into-marriage/article71802869.ece","s":"The Hindu National","m":"11m","o":[],"big":0,"th":"","n":"₹2 cr","nl":"Delhi professor arrested"},{"sec":"World","t":"Tranquilised Vandalur tiger remains elusive; search operations temporarily halted | LIVE","p":"The Kumki elephants deployed to help track the tiger have been brought back to zoo premises","u":"https://www.thehindu.com/news/cities/chennai/vandalur-tiger-escape-live-updates-arignar-anna-zoological-park-vandalur-chennai-december-11-2026/article71802670.ece","s":"The Hindu National","m":"16m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"NoC made mandatory for drinking water supply using tanker lorries in Kozhikode","p":"Extracting or using groundwater without a valid NoC will lead to a fine of ₹1 lakh, in addition to legal action under the rules of the Ground Water Authority","u":"https://www.thehindu.com/news/national/kerala/noc-made-mandatory-for-drinking-water-supply-using-tanker-lorries-in-kozhikode/article71799681.ece","s":"The Hindu National","m":"26m","o":[],"big":0,"th":"","n":"₹1 lakh","nl":"NoC made mandatory"},{"sec":"World","t":"Voice message leak sparks row in Kasaragod IUML; allegations of parallel power centre","p":"A section of the party alleges that an alternative power centre in Chemnad is bypassing the district leadership, while the panchayat Vice-President named in the audio denies making the remarks","u":"https://www.thehindu.com/news/national/kerala/voice-message-leak-sparks-row-in-kasaragod-iuml-allegations-of-parallel-power-centre/article71799815.ece","s":"The Hindu National","m":"26m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Lakshmi Venu is shedding ‘crocodile tears,’ says father Venu Srinivasan before Madras High Court","p":"However, mother Mallika Srinivasan says the father wants to be intrinisically unfair to their daughter when it comes to sharing family properties","u":"https://www.thehindu.com/business/lakshmi-venu-is-shedding-crocodile-tears-says-her-father-venu-srinivasan-before-madras-high-court/article71799849.ece","s":"The Hindu National","m":"28m","o":[],"big":0,"th":"1 din se chal raha","n":"rs,","nl":"’ says father"},{"sec":"World","t":"Muslims to protest outside mosques on December 11 against SC verdict on flag hoisting at Thirupparankundram dargah","p":"The court did not consider any of the documents given by the Sikkander Badusha Dargah committee, according to dargah secretary M. Arif Khan","u":"https://www.thehindu.com/news/national/tamil-nadu/muslims-to-protest-outside-mosques-on-friday-against-sc-verdict-on-flag-hoisting-at-dargah/article71799745.ece","s":"The Hindu National","m":"36m","o":[],"big":0,"th":"1 din se chal raha","n":"","nl":""},{"sec":"World","t":"Cubans' mental health at breaking point as US blockade bites","p":"The Trump administration's policy of \"maximum pressure\" on Cuba has worsened an already dire energy crisis.","u":"https://www.bbc.co.uk/news/articles/c60mdjg9vnv8o?at_medium=RSS&at_campaign=rss","s":"BBC World","m":"38m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Second Pravasi Rajasthani Divas: Governor, CM invite diaspora to invest in Rajasthan; projects worth over ₹2 lakh crore launched","p":"Vedanta chairman Anil Agarwal announced a ₹80,000-crore investment to double Hindustan Zinc’s capacity, as more than 5,000 Non-Resident Rajasthanis attended the event in Jaipur","u":"https://www.thehindu.com/news/national/rajasthan/second-pravasi-rajasthani-divas-governor-cm-invite-diaspora-to-invest-in-rajasthan-projects-worth-over-2-lakh-crore-launched/article71800407.ece","s":"The Hindu National","m":"44m","o":[],"big":0,"th":"","n":"₹2 lakh cr","nl":"launched"},{"sec":"World","t":"Geminid meteor shower: Best camping and stargazing spots near Visakhapatnam","p":"With the Geminid meteor shower set to peak on December 13 and 14, adventure groups around Visakhapatnam are organising overnight camping trips for a celestial spectacle","u":"https://www.thehindu.com/life-and-style/travel/geminid-meteor-shower-best-camping-and-stargazing-spots-near-visakhapatnam/article71798332.ece","s":"The Hindu National","m":"48m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"11 fishermen from Tamil Nadu apprehended by Sri Lankan Navy over charges of ‘poaching’","p":"After a preliminary inquiry, the Sri Lankan Navy personnel took them to the naval port in Talaimannar","u":"https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-fishermen-apprehended-by-sri-lankan-navy-over-poaching/article71802723.ece","s":"The Hindu National","m":"49m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Bill to bring about transparency in functioning of universities in next session","p":"Minister cites complaints of irregularities related to recruitment and functioning of universities.","u":"https://www.thehindu.com/news/national/karnataka/bill-to-bring-about-transparency-in-functioning-of-universities-in-next-session/article71801070.ece","s":"The Hindu National","m":"51m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Odisha appoints R.P. Koche as next full-time DGP after months long uncertainties","p":"Since last DGP Y.B. Khurania demitted office on August 16, three senior IPS officer had been appointed as interim DGP","u":"https://www.thehindu.com/news/national/odisha/odisha-appoints-rp-koche-as-next-full-time-dgp-after-months-long-uncertainties/article71800568.ece","s":"The Hindu National","m":"56m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"At UNSC, India condemns Pakistan \"weaponising\" Afghanistan's access to world in breach of international standards","p":"Delivering a pointed critique of the authorities in Kabul, India’s Permanent Representative P. Harish said, ‘Afghanistan’s aspirations for economic self-reliance cannot be fully realised without harnessing the talent, skills and entrepreneurial potential of Af","u":"https://www.thehindu.com/news/national/at-unsc-india-condemns-pakistan-weaponising-afghanistans-access-to-world-in-breach-of-international-standards/article71802796.ece","s":"The Hindu National","m":"56m","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Aimed at RSS?: Bill to make registration mandatory for groups with over 100 members tabled in Karnataka Assembly","p":"The Karnataka Societies Registration (Amendment) Bill defines association of members or volunteers as one involved in social work, community development, skill development, youth welfare, civic engagement, national integration or the promotion of social welfar","u":"https://www.thehindu.com/news/national/karnataka/aimed-at-rss-bill-to-make-registration-mandatory-for-groups-with-over-100-members-tabled/article71796941.ece","s":"The Hindu National","m":"1h","o":[],"big":0,"th":"1 din se chal raha","n":"","nl":""},{"sec":"World","t":"No laxity will be tolerated in addressing public grievances, Yogi Adityanath directs officials","p":"At a Janata Darshan at Gorakhnath Temple in Gorakhpur, the Uttar Pradesh Chief Minister met about 150 people and said no one’s treatment would suffer for lack of funds","u":"https://www.thehindu.com/news/national/uttar-pradesh/no-laxity-will-be-tolerated-in-addressing-public-grievances-yogi-adityanath-directs-officials/article71800035.ece","s":"The Hindu National","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Three Bills passed by Karnataka Assembly amid protests by the BJP","p":"The Karnataka Regulation of Use of Government Premises and Public Property Bill, 2026, Karnataka Protection of Right to Freedom of Religion (Repeal) Bill, 2026, and he Karnataka Societies Registration (Amendment) Bill, 2026, were passed","u":"https://www.thehindu.com/news/national/karnataka/three-bills-passed-by-karnataka-assembly-amid-protests-by-the-bjp/article71800623.ece","s":"The Hindu National","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Modi’s Canada visit signals sharp break from Trudeau-era tensions","p":"India-Canada relations in swift repair as PM Carney prioritises trade over New Delhi's alleged transnational crimes.","u":"https://www.aljazeera.com/features/2026/12/11/modis-canada-visit-signals-sharp-break-from-trudeau-era-tensions?traffic_source=rss","s":"Al Jazeera","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Uttar Pradesh, Uttarakhand border districts hold joint meeting regarding security, coordination in view of elections","p":"The meeting included detailed discussions on maintaining mutual coordination in border areas, ensuring peace and law and order, strengthening security arrangements, and facilitating the effective exchange of information regarding identified individuals involve","u":"https://www.thehindu.com/news/national/uttar-pradesh-uttarakhand-border-districts-hold-joint-meeting-regarding-security-coordination-in-view-of-elections/article71800883.ece","s":"The Hindu National","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Lebanese army launch flares as pro-Hezbollah protests enter 10th day","p":"Pro-Hezbollah protests entered their 10th day in Beirut, with roadblocks forcing a cabinet meeting postponement.","u":"https://www.aljazeera.com/video/newsfeed/2026/12/11/aje-onl-nf_lebanese-army-launch-flares-pro-hezbollah-protests-111226?traffic_source=rss","s":"Al Jazeera","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"10 years in prison for officials who stole ₹4.27 crore from Karnataka government treasury","p":"A court ruled on two separate cases of criminal breach of trust, forgery, and misappropriation of government funds","u":"https://www.thehindu.com/news/national/karnataka/karnataka-two-former-sub-treasury-officials-get-10-years-rigorous-imprisonment-in-427-crore-misappropriation-cases/article71800363.ece","s":"The Hindu National","m":"1h","o":[],"big":0,"th":"","n":"₹4.27 cr","nl":"from Karnataka government"},{"sec":"World","t":"Can a government-backed telecoms company weaken Yemen’s Houthis?","p":"Yemen's government aims to challenge Houthi control of telecoms with a new $810m Saudi-backed company.","u":"https://www.aljazeera.com/news/2026/12/11/can-a-government-backed-telecoms-company-weaken-yemens-houthis?traffic_source=rss","s":"Al Jazeera","m":"1h","o":[],"big":0,"th":"","n":"$810","nl":"Can a government-backed"},{"sec":"World","t":"Jerusalem bakers struggle to keep traditional bread heritage alive","p":"Despite new UNESCO status for traditional sesame bread, many challenges remain for ka'ak al-Quds bakers.","u":"https://www.aljazeera.com/features/2026/12/11/jerusalem-bakers-struggle-to-keep-traditional-bread-heritage-alive?traffic_source=rss","s":"Al Jazeera","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Sudanese find refuge in Chad again as war upturns West Darfur","p":"Chad has become a place of refuge for Sudanese in West Darfur fleeing war again.","u":"https://www.aljazeera.com/features/2026/12/11/sudanese-find-refuge-in-chad-again-as-war-upturns-west-darfur?traffic_source=rss","s":"Al Jazeera","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Can Eisenkot match Netanyahu’s closeness to Trump?","p":"Al Jazeera’s Alan Fisher explains what Gadi Eisenkot’s leadership could mean for US-Israel ties.","u":"https://www.aljazeera.com/video/newsfeed/2026/12/11/can-eisenkot-match-netanyahus-closeness-to?traffic_source=rss","s":"Al Jazeera","m":"1h","o":[],"big":0,"th":"","n":"","nl":""},{"sec":"World","t":"Africa's $10bn startup boom in question as firms close shop","p":"Since 2022, some of Africa's most heavily funded businesses have shut down leaving thousands out of jobs.","u":"https://www.bbc.co.uk/news/articles/cw2030nv7e46o?at_medium=RSS&at_campaign=rss","s":"BBC World","m":"1h","o":[],"big":0,"th":"","n":"$10bn","nl":"startup boom in"}],"secs":[{"name":"Markets","icon":"chart-line","blurb":"Sensex, rupee, gold","c":["#E6F1FB","#B5D4F4","#042C53","#185FA5","#378ADD"],"n":30},{"name":"India business","icon":"building-store","blurb":"Companies, deals","c":["#EAF3DE","#C0DD97","#173404","#3B6D11","#639922"],"n":30},{"name":"Policy","icon":"building-bank","blurb":"RBI, budget, tax","c":["#FAEEDA","#FAC775","#412402","#854F0B","#EF9F27"],"n":30},{"name":"AI and tech","icon":"cpu","blurb":"Models, gadgets","c":["#EEEDFE","#CECBF6","#26215C","#534AB7","#7F77DD"],"n":30},{"name":"Startups","icon":"rocket","blurb":"Funding, founders","c":["#FBEAF0","#F4C0D1","#4B1528","#993556","#D4537E"],"n":30},{"name":"World","icon":"world","blurb":"Global, politics","c":["#E1F5EE","#9FE1CB","#04342C","#0F6E56","#1D9E75"],"n":30}],"quiz":[{"q":"India bonds ride Treasury rally before new 10-year sale","opts":["3 bps","rs 38","1%"],"a":"3 bps","why":"Economic Times Markets · India bonds ride Treasury rally before new 10-year sale"},{"q":"Small-cap stock HPL Electric & Power share price soa____% in 4 days, rallies 13% today - Can it sustain the rally?","opts":["rs 38","3 bps","1%"],"a":"rs 38","why":"Mint Markets · Small-cap stock HPL Electric & Power share price soars 38% in 4 days, rallies 13% today - Can it sustain the rally?"},{"q":"IndiGo shares close to 52-week high despite SpiceJet crisis; is airbus expansion behind this rally? Target, stop-loss","opts":["1%","4%","3 bps"],"a":"1%","why":"Mint Markets · IndiGo shares close to 52-week high despite SpiceJet crisis; is airbus expansion behind this rally? Target, stop-loss"},{"q":"Shilpa Medicare shares up ____ after arm inks pact with Fujifilm and Itochu","opts":["4%","1%","3 bps"],"a":"4%","why":"Business Standard Markets · Shilpa Medicare shares up 4% after arm inks pact with Fujifilm and Itochu"},{"q":"Nvidia's big money story: ____ for Jensen Huang, $20 million for Kress","opts":["$1","3 bps","rs 38"],"a":"$1","why":"Economic Times Markets · Nvidia's big money story: $1 for Jensen Huang, $20 million for Kress"}],"trend":[{"t":"Carborundum Universal shares soar 15% on ₹1,200-cr Infineon deal, high volume: Should you buy Murugappa Group stock?","n":2,"u":"https://www.livemint.com/market/stock-market-news/carborundum-universal-shares-soar-15-on-rs-1-200-cr-infineon-deal-high-volume-should-you-buy-murugappa-group-stock-11796966949346.html"},{"t":"Repsol, Reliance, ONGC close to signing Venezuela oil deal","n":2,"u":"https://www.thehindubusinessline.com/companies/repsol-reliance-ongc-close-to-signing-venezuela-oil-deal/article71802975.ece"},{"t":"RIL, Centre amicably settle KG basin gas migration dispute through mediation: SC","n":2,"u":"https://www.thehindubusinessline.com/companies/ril-centre-amicably-settle-kg-basin-gas-migration-dispute-through-mediation-sc/article71802932.ece"},{"t":"KG Basin Case: Reliance Industries, Govt reach settlement through mediation - What was the matter all about? Explained","n":2,"u":"https://www.livemint.com/companies/kg-basin-case-reliance-industries-govt-reach-settlement-through-mediation-what-was-the-matter-all-about-explained-11796968951142.html"},{"t":"TVS family feud: Venu Srinivasan, son reject mediation in property dispute","n":2,"u":"https://www.business-standard.com/companies/news/tvs-family-feud-venu-srinivasan-son-reject-mediation-in-property-dispute-126121100332_1.html"},{"t":"Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling","n":2,"u":"https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing"}],"total":415};
+const ARCHIVED = "2026-12-11";
+const DATE = "Friday, 11 December";
+const UPDATED = "12:11 PM IST";
+
+const $ = s => document.querySelector(s);
+const el = (t, c) => { const n = document.createElement(t); if (c) n.className = c; return n; };
+const esc = s => { const d = el("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
+const SEC = Object.fromEntries(D.secs.map(s => [s.name, s]));
+const col = n => (SEC[n] || {}).c || ["#22304C", "#2E3D5C", "#F2F5FA", "#A8B4CA", "#7C8BA8"];
+
+const LS = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("db_" + k)) ?? d; }
+              catch { return d; } },
+  set(k, v) { try { localStorage.setItem("db_" + k, JSON.stringify(v)); } catch {} }
+};
+
+let saved = LS.get("saved", []);
+let seen = new Set(LS.get("seen", []));
+let quizDone = LS.get("quizday", "") === DATE;
+
+function touchStreak(){
+  const t = new Date().toISOString().slice(0, 10);
+  let s = LS.get("streak", {last: "", n: 0});
+  if (s.last === t) return s.n;
+  const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  s = {last: t, n: s.last === y ? s.n + 1 : 1};
+  LS.set("streak", s);
+  return s.n;
+}
+const streak = touchStreak();
+
+let route = {v: "home", sec: null};
+
+function nav(){
+  const n = $("#nav");
+  n.innerHTML = "";
+  const brand = el("div");
+  brand.innerHTML = '<div class="logo">Daily Brief</div>' +
+                    '<div class="tag">Chhoti khabar, badi samajh</div>';
+  n.appendChild(brand);
+
+  const mk = (icon, label, v, sec, count, c) => {
+    const b = el("button", "nv" + (route.v === v && route.sec === sec ? " on" : ""));
+    if (c){ b.style.setProperty("--nvbg", c[1]); b.style.setProperty("--nvfg", c[2]);
+            b.style.setProperty("--nvbd", c[4]); }
+    b.innerHTML = '<i class="ti ti-' + icon + '" aria-hidden="true"></i>' + esc(label) +
+                  (count != null ? '<span class="nvn">' + count + '</span>' : '');
+    b.onclick = () => go(v, sec);
+    return b;
+  };
+
+  n.appendChild(mk("home", "Home", "home", null, null,
+                   ["", "#5DCAA5", "#04342C", "", "#1D9E75"]));
+  D.secs.forEach(s => n.appendChild(
+    mk(s.icon, s.name, "sec", s.name, s.n, s.c)));
+  const hr = el("div", "hr"); n.appendChild(hr);
+  n.appendChild(mk("bookmark", "Saved", "saved", null, saved.length,
+                   ["", "#CECBF6", "#26215C", "", "#7F77DD"]));
+  n.appendChild(mk("calendar", "Purani news", "old", null, null,
+                   ["", "#FAC775", "#412402", "", "#EF9F27"]));
+  n.appendChild(mk("help-circle", "Quiz", "quiz", null, D.quiz.length || null,
+                   ["", "#F4C0D1", "#4B1528", "", "#D4537E"]));
+}
+
+function header(title, sub){
+  const h = el("div", "top");
+  h.innerHTML =
+    '<div><div class="hey">' + esc(title) + '</div><div class="sub">' + esc(sub) + '</div></div>' +
+    '<div class="meta"><b>' + esc(DATE) + '</b>updated ' + esc(UPDATED) +
+    '<div class="pills">' +
+      '<span class="pill fire"><i class="ti ti-flame" aria-hidden="true"></i>' + streak + ' din</span>' +
+      '<span class="pill"><i class="ti ti-book" aria-hidden="true"></i>' + seen.size + ' padhi</span>' +
+      '<span class="pill"><i class="ti ti-bookmark" aria-hidden="true"></i>' + saved.length + '</span>' +
+    '</div></div>';
+  return h;
+}
+
+function viewHome(){
+  const v = $("#view"); v.innerHTML = "";
+  v.appendChild(header("Namaste", D.total + " nayi stories aayi hain"));
+
+  const g = el("div", "grid");
+  D.secs.forEach(s => {
+    const [pale, tint, dk, md, vv] = s.c;
+    const b = el("button", "tile");
+    b.style.background = tint; b.style.borderColor = vv;
+    b.innerHTML =
+      '<i class="ti ti-' + s.icon + ' hd" style="color:' + dk + '" aria-hidden="true"></i>' +
+      '<div class="nm" style="color:' + dk + '">' + esc(s.name) + '</div>' +
+      '<div class="bl" style="color:' + md + '">' + esc(s.blurb) + '</div>' +
+      '<div class="rw" style="color:' + md + '">' + s.n + ' nayi' +
+      '<i class="ti ti-arrow-right" style="font-size:18px;color:' + dk + '" aria-hidden="true"></i></div>';
+    b.onclick = () => go("sec", s.name);
+    g.appendChild(b);
+  });
+  v.appendChild(g);
+
+  if (D.trend.length){
+    const p = el("div", "panel");
+    p.innerHTML = '<div class="ph"><i class="ti ti-flame" style="color:#EF9F27" aria-hidden="true"></i>' +
+                  'Aaj sabse zyada charcha mein</div>';
+    const r = el("div", "trow");
+    D.trend.forEach((t, i) => {
+      const a = el("a", "tr");
+      a.href = t.u; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = '<span class="trn">' + (i + 1) + '</span>' +
+        '<span class="trt">' + esc(t.t) +
+        ' <span class="trs">' + t.n + ' sources</span></span>';
+      r.appendChild(a);
+    });
+    p.appendChild(r); v.appendChild(p);
+  }
+}
+
+let deck = [], idx = 0;
+
+function viewSec(name){
+  const v = $("#view"); v.innerHTML = "";
+  const s = SEC[name] || {};
+  v.appendChild(header(name, (s.blurb || "") + " · " + (s.n || 0) + " stories"));
+
+  deck = D.cards.filter(c => c.sec === name);
+  const fresh = deck.filter(c => !seen.has(c.u));
+  if (fresh.length) deck = fresh.concat(deck.filter(c => seen.has(c.u)));
+  idx = 0;
+
+  const wrap = el("div");
+  wrap.innerHTML =
+    '<div class="deck" id="deck"><div class="bk b2"></div><div class="bk b1"></div></div>' +
+    '<div class="ctrl">' +
+      '<button class="rnd" id="prev" aria-label="Pichhla"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>' +
+      '<div style="flex:1"><div class="bar"><div class="fil" id="fil"></div></div>' +
+      '<div class="hint"><span id="pos">0</span> / <span id="tot">0</span> · dayein save, bayein skip</div></div>' +
+      '<button class="rnd" id="next" aria-label="Agla"><i class="ti ti-bookmark" aria-hidden="true"></i></button>' +
+    '</div>';
+  v.appendChild(wrap);
+  $("#tot").textContent = deck.length;
+  $("#prev").onclick = () => step(-1);
+  $("#next").onclick = () => { const c = $("#deck .card"); c ? fly(c, 1) : step(1); };
+  drawCard();
+}
+
+function drawCard(){
+  const d = $("#deck");
+  if (!d) return;
+  d.querySelectorAll(".card,.done").forEach(n => n.remove());
+
+  if (idx >= deck.length){
+    const done = el("div", "done big");
+    done.style.cssText = "position:absolute;inset:0;display:grid;place-content:center;text-align:center";
+    done.innerHTML = '<i class="ti ti-confetti" style="color:#FAC775" aria-hidden="true"></i>' +
+      '<h2>Ho gaya</h2><p>' + deck.length + ' stories dekh li. Quiz de do, streak pakki ho jayegi.</p>';
+    const b = el("button", "btn");
+    b.style.cssText = "margin:16px auto 0;border-color:#D4537E;color:#F4C0D1";
+    b.textContent = "Quiz kholo"; b.onclick = () => go("quiz");
+    done.appendChild(b); d.appendChild(done);
+    $("#pos").textContent = deck.length;
+    $("#fil").style.width = "100%";
+    $("#next").disabled = true; $("#prev").disabled = idx === 0;
+    return;
+  }
+
+  const c = deck[idx];
+  const [pale, tint, dk, md, vv] = col(c.sec);
+  const a = el("article", "card");
+  a.style.background = pale; a.style.borderColor = vv;
+  a.innerHTML =
+    '<div class="cmain">' +
+      '<div class="crow">' +
+        '<span class="bdg" style="background:' + vv + ';color:' + pale + ';border-color:' + dk + '">' + esc(c.sec) + '</span>' +
+        '<span class="tmm" style="color:' + md + '">' + esc(c.m) + '</span>' +
+      '</div>' +
+      (c.n ? '<div class="statb" style="background:' + tint + ';border-color:' + vv + '">' +
+        '<span class="statv" style="color:' + dk + '">' + esc(c.n) + '</span>' +
+        '<span class="statl" style="color:' + md + '">' + esc(c.nl) + '</span></div>' : '') +
+      '<div class="ttl" style="color:' + dk + '">' + esc(c.t) + '</div>' +
+      '<p class="sm" style="color:' + md + '">' + esc(c.p) + '</p>' +
+      '<div class="cfoot" style="border-top-color:' + tint + '">' +
+        '<span class="srcn" style="color:' + dk + '">' + esc(c.s) + '</span>' +
+        '<button class="btn spk" style="margin-left:auto;border-color:' + vv + ';color:' + md + '">' +
+          '<i class="ti ti-volume" aria-hidden="true"></i>Suno</button>' +
+        '<a class="btn" href="' + esc(c.u) + '" target="_blank" rel="noopener" ' +
+          'style="background:' + vv + ';color:' + pale + ';border-color:' + dk + '">Padho</a>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cside" style="background:' + tint + ';border-left-color:' + vv + '">' +
+      (c.big ? '<span class="bdg" style="align-self:flex-start;margin-bottom:11px;font-size:11px;background:' +
+        vv + ';color:' + pale + ';border-color:' + dk + '">Badi khabar</span>' : '') +
+      (c.o.length ? '<div class="sideh" style="color:' + md + '">Aur kahan chhapa</div>' +
+        c.o.map(o => '<div class="och" style="color:' + dk + ';background:' + pale +
+                     ';border-color:' + pale + '">' + esc(o) + '</div>').join("") : '') +
+      (c.th ? '<div class="thr" style="background:' + pale + ';border-color:' + vv +
+              ';color:' + md + '">' + esc(c.th) + '</div>' : '') +
+    '</div>' +
+    '<span class="ov s" style="background:' + vv + ';color:' + pale + ';border-color:' + dk + '">Saved</span>' +
+    '<span class="ov k">Skip</span>';
+  d.appendChild(a);
+
+  a.querySelector(".spk").onclick = e => {
+    e.stopPropagation();
+    try { speechSynthesis.cancel();
+          speechSynthesis.speak(new SpeechSynthesisUtterance(c.t + ". " + c.p)); } catch {}
+  };
+
+  $("#pos").textContent = idx + 1;
+  $("#fil").style.width = (idx / deck.length * 100) + "%";
+  $("#fil").style.background = vv;
+  $("#next").disabled = false; $("#prev").disabled = idx === 0;
+  swipe(a);
+}
+
+function step(n){
+  idx = Math.max(0, Math.min(deck.length, idx + n));
+  drawCard();
+}
+
+function fly(node, dir){
+  const c = deck[idx];
+  if (c){
+    seen.add(c.u); LS.set("seen", [...seen].slice(-1500));
+    if (dir > 0 && !saved.some(x => x.u === c.u)){
+      saved.unshift({u: c.u, t: c.t, s: c.s, sec: c.sec});
+      LS.set("saved", saved.slice(0, 300));
+    }
+  }
+  node.classList.add("go");
+  node.style.transform = "translateX(" + (dir * 130) + "%) rotate(" + (dir * 8) + "deg)";
+  node.style.opacity = "0";
+  setTimeout(() => { idx++; drawCard(); nav(); }, 280);
+}
+
+function swipe(node){
+  let x0 = null, y0 = 0, dx = 0, on = false;
+  const s = node.querySelector(".ov.s"), k = node.querySelector(".ov.k");
+  node.addEventListener("pointerdown", e => {
+    if (e.target.closest("a,button")) return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; on = false;
+    node.style.transition = "none";
+    try { node.setPointerCapture(e.pointerId); } catch {}
+  });
+  node.addEventListener("pointermove", e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    if (!on && Math.abs(dx) < Math.abs(e.clientY - y0)) return;
+    on = true;
+    node.style.transform = "translateX(" + dx + "px) rotate(" + (dx / 28) + "deg)";
+    s.style.opacity = Math.max(0, Math.min(1, dx / 85));
+    k.style.opacity = Math.max(0, Math.min(1, -dx / 85));
+  });
+  const up = () => {
+    if (x0 === null) return;
+    if (on && Math.abs(dx) > 76) fly(node, dx > 0 ? 1 : -1);
+    else {
+      node.style.transition = "transform .2s,opacity .2s";
+      node.style.transform = ""; s.style.opacity = 0; k.style.opacity = 0;
+    }
+    x0 = null; dx = 0;
+  };
+  node.addEventListener("pointerup", up);
+  node.addEventListener("pointercancel", up);
+}
+
+function viewSaved(){
+  const v = $("#view"); v.innerHTML = "";
+  v.appendChild(header("Saved", saved.length + " stories rakhi hain"));
+  if (!saved.length){
+    const b = el("div", "big");
+    b.innerHTML = '<i class="ti ti-bookmark" style="color:#7F77DD" aria-hidden="true"></i>' +
+      '<h2>Abhi khaali hai</h2><p>Card ko dayein swipe karo, wo yahan aa jayegi.</p>';
+    v.appendChild(b); return;
+  }
+  const l = el("div", "lst");
+  saved.forEach((c, i) => {
+    const [pale, tint, dk, md, vv] = col(c.sec);
+    const row = el("div", "li");
+    row.innerHTML = '<span class="lidot" style="background:' + vv + '"></span>' +
+      '<a href="' + esc(c.u) + '" target="_blank" rel="noopener" style="text-decoration:none;flex:1">' +
+      '<div class="lit">' + esc(c.t) + '</div>' +
+      '<div class="lis">' + esc(c.s) + ' · ' + esc(c.sec) + '</div></a>' +
+      '<button class="rm" aria-label="Hatao"><i class="ti ti-x" aria-hidden="true"></i></button>';
+    row.querySelector(".rm").onclick = () => {
+      saved.splice(i, 1); LS.set("saved", saved); viewSaved(); nav();
+    };
+    l.appendChild(row);
+  });
+  v.appendChild(l);
+}
+
+async function viewOld(){
+  const v = $("#view"); v.innerHTML = "";
+  v.appendChild(header("Purani news", "Kisi bhi din pe tap karo"));
+  const l = el("div", "lst"); l.innerHTML = '<div class="lis">Loading…</div>';
+  v.appendChild(l);
+  const base = ARCHIVED ? "./" : "./archive/";
+  try {
+    const r = await fetch(base + "dates.json", {cache: "no-store"});
+    const list = await r.json();
+    l.innerHTML = "";
+    if (!list.length){ l.innerHTML = '<div class="lis">Abhi koi purana din nahi hai.</div>'; return; }
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    list.forEach(d => {
+      const dt = new Date(d + "T00:00:00");
+      const n = Math.round((today - dt) / 864e5);
+      const rel = n === 0 ? "Aaj" : n === 1 ? "Kal" : n + " din pehle";
+      const a = el("a", "li");
+      a.href = (ARCHIVED ? "./" : "./archive/") + d + ".html";
+      a.innerHTML = '<span class="lidot" style="background:#EF9F27"></span>' +
+        '<div style="flex:1"><div class="lit">' +
+        dt.toLocaleDateString("en-IN", {weekday: "long", day: "numeric", month: "long"}) +
+        '</div><div class="lis">' + rel + '</div></div>' +
+        '<i class="ti ti-chevron-right" style="color:#7C8BA8;font-size:18px" aria-hidden="true"></i>';
+      l.appendChild(a);
+    });
+  } catch {
+    l.innerHTML = '<div class="lis">Archive abhi nahi bana. Kal se dikhega.</div>';
+  }
+}
+
+let qi = 0, qScore = 0;
+
+function viewQuiz(){
+  const v = $("#view"); v.innerHTML = "";
+  v.appendChild(header("Quiz", "Aaj ki news se " + D.quiz.length + " sawaal"));
+  if (!D.quiz.length){
+    const b = el("div", "big");
+    b.innerHTML = '<i class="ti ti-help-circle" style="color:#D4537E" aria-hidden="true"></i>' +
+      '<h2>Aaj quiz nahi bana</h2><p>Kaafi headlines mein number nahi mile. Kal phir dekho.</p>';
+    v.appendChild(b); return;
+  }
+  const w = el("div", "qw"); w.id = "qw"; v.appendChild(w);
+  qi = 0; qScore = 0; drawQ();
+}
+
+function drawQ(){
+  const w = $("#qw"); if (!w) return;
+  if (qi >= D.quiz.length){
+    const pct = Math.round(qScore / D.quiz.length * 100);
+    LS.set("quizday", DATE);
+    w.innerHTML = '<div class="big"><i class="ti ti-flame" style="color:#FAC775" aria-hidden="true"></i>' +
+      '<h2>' + qScore + ' / ' + D.quiz.length + ' sahi</h2>' +
+      '<p>' + pct + '% score. Streak ' + streak + ' din ki ho gayi.</p></div>';
+    const b = el("button", "btn");
+    b.style.cssText = "margin:0 auto;display:flex;border-color:#1D9E75;color:#9FE1CB";
+    b.textContent = "Phir se"; b.onclick = () => { qi = 0; qScore = 0; drawQ(); };
+    w.appendChild(b);
+    return;
+  }
+  const q = D.quiz[qi];
+  const opts = q.opts.slice().sort(() => Math.random() - 0.5);
+  w.innerHTML = '<div class="qcard"><div class="lis">Sawaal ' + (qi + 1) + ' / ' + D.quiz.length + '</div>' +
+    '<div class="qq">' + esc(q.q) + '</div><div id="ops"></div><div id="fb" class="qfb hide"></div></div>';
+  const box = w.querySelector("#ops");
+  opts.forEach(o => {
+    const b = el("button", "op");
+    b.textContent = o;
+    b.onclick = () => {
+      const right = o === q.a;
+      if (right) qScore++;
+      box.querySelectorAll(".op").forEach(x => {
+        x.disabled = true;
+        if (x.textContent === q.a) x.classList.add("ok");
+        else if (x === b) x.classList.add("no");
+      });
+      const fb = w.querySelector("#fb");
+      fb.classList.remove("hide");
+      fb.textContent = (right ? "Sahi. " : "Sahi jawab " + q.a + ". ") + q.why;
+      const nx = el("button", "btn");
+      nx.style.cssText = "margin-top:12px;border-color:#7F77DD;color:#CECBF6";
+      nx.textContent = qi + 1 < D.quiz.length ? "Agla sawaal" : "Score dekho";
+      nx.onclick = () => { qi++; drawQ(); };
+      fb.appendChild(el("div")).appendChild(nx);
+    };
+    box.appendChild(b);
+  });
+}
+
+function go(v, sec){
+  route = {v: v, sec: sec || null};
+  nav();
+  window.scrollTo(0, 0);
+  if (v === "home") viewHome();
+  else if (v === "sec") viewSec(sec);
+  else if (v === "saved") viewSaved();
+  else if (v === "old") viewOld();
+  else if (v === "quiz") viewQuiz();
+}
+
+addEventListener("keydown", e => {
+  if (route.v !== "sec") return;
+  const c = $("#deck .card"); if (!c) return;
+  if (e.key === "ArrowRight"){ e.preventDefault(); fly(c, 1); }
+  if (e.key === "ArrowLeft"){ e.preventDefault(); step(-1); }
+});
+
+if (ARCHIVED){
+  $("#archbar").className = "arch";
+  $("#archbar").innerHTML = '<i class="ti ti-calendar" aria-hidden="true"></i>Purani news · ' +
+    ARCHIVED + '<a href="../index.html">Aaj ki news dekho</a>';
+}
+go("home");
+</script>
+</body>
+</html>
